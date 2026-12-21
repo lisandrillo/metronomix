@@ -6,6 +6,7 @@
   <title>Metronomix</title>
   <meta name="description" content="Metrónomo y secuenciador rítmico para práctica musical. Funciona sin conexión.">
   <meta name="theme-color" content="#D9D9D5">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="color-scheme" content="light">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,7 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231A1A1A'/%3E%3Cpath d='M16 6 L23 26 H9 Z' fill='none' stroke='%23FF5A00' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='17' r='2.3' fill='%23FF5A00'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/png;base64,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">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -257,7 +260,7 @@ body.m2-focus #m2Setup .gridcard{box-shadow:0 10px 40px rgba(0,0,0,.35);}
 .sxend{text-align:center;}
 .sxend .big{font:600 24px 'Geist',sans-serif;margin:6px 0 4px;}
 /* ===== H9a — sesión (KO II) ===== */
-.sxsession{background:#050506;color:#F1EFEA;margin:0 -16px;padding:0 16px 20px;min-height:100vh;font-family:'Geist',-apple-system,sans-serif;display:flex;flex-direction:column;}
+.sxsession{background:#050506;color:#F1EFEA;margin:0 -16px;padding:0 16px calc(16px + env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;font-family:'Geist',-apple-system,sans-serif;display:flex;flex-direction:column;}
 .sxsession .sxtop{display:flex;align-items:center;justify-content:space-between;padding:12px 0 10px;}
 .sxsession .sxchip{font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.16em;color:#8A8A84;}
 .sxsession .sxstate{font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.16em;padding:5px 10px;border-radius:6px;background:#121214;color:#F1EFEA;}
@@ -267,10 +270,10 @@ body.m2-focus #m2Setup .gridcard{box-shadow:0 10px 40px rgba(0,0,0,.35);}
 .sxsession .segwrap{display:flex;gap:4px;align-items:flex-end;}
 .sxsession .segwrap svg{display:block;}
 
-.sxsession .pulse{display:flex;gap:3px;align-items:flex-end;height:46px;margin:16px 0 2px;}
-.sxsession .pulse .pc{flex:1;min-width:3px;border-radius:2px;background:#1C1C20;transition:background .04s;}
-.sxsession .pulse .pc.b{height:46px;}
-.sxsession .pulse .pc.s{height:20px;}
+.sxsession .pulse{display:flex;gap:7px;justify-content:flex-start;align-items:flex-end;height:44px;margin:14px 0 2px;}
+.sxsession .pulse .pc{flex:1 1 0;min-width:5px;max-width:24px;border-radius:3px;background:#1C1C20;transition:background .04s;}
+.sxsession .pulse .pc.b{height:44px;}
+.sxsession .pulse .pc.s{height:18px;}
 .sxsession .pulse .pc.on{background:#F1EFEA;}
 .sxsession .pulse .pc.b1.on{background:#FF5A00;}
 .sxsession .pulse .pc.acc{box-shadow:inset 0 0 0 2px #B88CFF;}
@@ -293,7 +296,7 @@ body.m2-focus #m2Setup .gridcard{box-shadow:0 10px 40px rgba(0,0,0,.35);}
 .sxsession .step-item.active{color:#FF5A00;}
 .sxsession .sxcountin{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;}
 .sxsession .cilab{font:500 11px 'Geist Mono',monospace;letter-spacing:.2em;color:#8A8A84;margin-bottom:14px;}
-.sxsession .sxmain{display:flex;flex-direction:column;flex:1;justify-content:center;}
+.sxsession .sxmain{display:flex;flex-direction:column;flex:1;justify-content:space-evenly;gap:6px;}
 
 .sxsession .sxgwrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;}
 .sxsession .sxgwrap::-webkit-scrollbar{height:0;}
@@ -958,7 +961,7 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
 
       <div id="m2FixedRow">
         <div class="h9-tempos">
-          <button class="h9-tcard on" type="button" id="m2TempoCard"><span class="lab">TEMPO · BPM<i class="h9-dot"></i></span><input type="number" class="h9-bignum" id="m2FixedBpmBox" value="96" min="40" max="300"></button>
+          <button class="h9-tcard on" type="button" id="m2TempoCard"><span class="lab">TEMPO · BPM<i class="h9-dot"></i></span><input type="number" class="h9-bignum" id="m2FixedBpmBox" value="80" min="40" max="300"></button>
         </div>
       </div>
       <div class="ramp-options hidden" id="m2RampOpts">
@@ -969,7 +972,7 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
         </div>
       </div>
       <div class="h9-sl">
-        <input type="range" min="40" max="300" value="96" step="1" id="m2FixedBpm">
+        <input type="range" min="40" max="300" value="80" step="1" id="m2FixedBpm">
         <input type="range" min="40" max="300" value="80" step="1" id="m2StartBpm" style="display:none">
         <input type="range" min="40" max="300" value="135" step="1" id="m2EndBpm" style="display:none">
       </div>
@@ -5509,10 +5512,10 @@ $('calApply')?.addEventListener('click', () => {
     const t=$$('m1LiveTime').textContent.trim()||'--:--';
     if(isRest()){
       $$('sxBpmLab').textContent='REST';
-      segRender($$('segBpm'), t, C_REST, 74);
+      segRender($$('segBpm'), t, C_REST, 118);
     }else{
       $$('sxBpmLab').textContent='BPM';
-      segRender($$('segBpm'), v, C_BPM, 74);
+      segRender($$('segBpm'), v, C_BPM, 118);
     }
   }
   function paintTime(){
@@ -5520,10 +5523,10 @@ $('calApply')?.addEventListener('click', () => {
     if(isRest()){
       const nx=(session.steps||[])[(session.current??0)+1];
       lab.textContent='SIGUE';
-      segRender($$('segTime'), nx && !nx.isRest ? String(nx.bpm) : '--', C_STEP, 46);
+      segRender($$('segTime'), nx && !nx.isRest ? String(nx.bpm) : '--', C_STEP, 58);
     }else{
       lab.textContent='STEP';
-      segRender($$('segTime'), $$('m1LiveTime').textContent.trim()||'--:--', C_STEP, 46);
+      segRender($$('segTime'), $$('m1LiveTime').textContent.trim()||'--:--', C_STEP, 58);
     }
   }
   function paintTotal(){
@@ -5536,7 +5539,7 @@ $('calApply')?.addEventListener('click', () => {
   function paintRound(){
     const r=$$('roundInd').textContent.trim();
     const m=r.match(/(\d+)\s*\/\s*(\d+)/);
-    segRender($$('segRound'), m ? m[1]+'/'+m[2] : '--', C_ROUND, 46);
+    segRender($$('segRound'), m ? m[1]+'/'+m[2] : '--', C_ROUND, 58);
   }
   ['m1LiveBpm','m1LiveTime','m1TotalTime','roundInd'].forEach(id=>{
     new MutationObserver(()=>{ paintBpm(); paintTime(); paintTotal(); paintRound(); })
@@ -5783,6 +5786,7 @@ $('calApply')?.addEventListener('click', () => {
 
   // init
   $$('m1FixedBpm').value = 120; $$('m1FixedBpmBox').value = 120; m1FixedBpm = 120;
+  $$('m2FixedBpm').value = m2Bpm; $$('m2FixedBpmBox').value = m2Bpm;
   $$('m1Rounds').value = 3; $$('m1RoundsBox').value = 3;
   $$('stepSize').value = 10; $$('stepSizeBox').value = 10;
   $$('m1GearBtn').addEventListener('click', ()=>window.cfgOpen && cfgOpen());
@@ -5836,17 +5840,17 @@ $('calApply')?.addEventListener('click', () => {
   function m2PaintBpm(){
     const v=$$('m2LiveBpm').textContent.trim();
     const t=$$('m2LiveTime').textContent.trim()||'--:--';
-    if(m2IsRest()){ $$('sx2BpmLab').textContent='REST'; segRender($$('segBpm2'), t, C_REST, 74); }
-    else { $$('sx2BpmLab').textContent='BPM'; segRender($$('segBpm2'), v, C_BPM, 74); }
+    if(m2IsRest()){ $$('sx2BpmLab').textContent='REST'; segRender($$('segBpm2'), t, C_REST, 86); }
+    else { $$('sx2BpmLab').textContent='BPM'; segRender($$('segBpm2'), v, C_BPM, 86); }
   }
   function m2PaintTime(){
     if(m2IsRest()){
       const nx=(session.steps||[])[(session.current??0)+1];
       $$('sx2StepLab').textContent='SIGUE';
-      segRender($$('segTime2'), nx && !nx.isRest ? String(nx.bpm) : '--', C_STEP, 46);
+      segRender($$('segTime2'), nx && !nx.isRest ? String(nx.bpm) : '--', C_STEP, 58);
     }else{
       $$('sx2StepLab').textContent='STEP';
-      segRender($$('segTime2'), $$('m2LiveTime').textContent.trim()||'--:--', C_STEP, 46);
+      segRender($$('segTime2'), $$('m2LiveTime').textContent.trim()||'--:--', C_STEP, 58);
     }
   }
   function m2PaintTotal(){
@@ -5858,7 +5862,7 @@ $('calApply')?.addEventListener('click', () => {
   }
   function m2PaintRound(){
     const m=$$('round2Ind').textContent.trim().match(/(\d+)\s*\/\s*(\d+)/);
-    segRender($$('segRound2'), m ? m[1]+'/'+m[2] : '--', C_ROUND, 46);
+    segRender($$('segRound2'), m ? m[1]+'/'+m[2] : '--', C_ROUND, 58);
   }
   function m2PaintAll(){ m2PaintBpm(); m2PaintTime(); m2PaintTotal(); m2PaintRound(); }
   ['m2LiveBpm','m2LiveTime','m2TotalTime','round2Ind'].forEach(id=>{
