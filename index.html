@@ -3009,6 +3009,44 @@ let m2ActiveCol = -1;
 
 function m2TotalCols() { return m2TimeSig * m2Subdiv * m2Measures; }
 
+// Reacomoda el patrón cuando cambian métrica, subdivisión o compases.
+// Cada golpe conserva su lugar musical: el que estaba en el tiempo 3 sigue en el 3.
+// Al subir la subdivisión los golpes caen exactos; al bajarla, lo que no tiene
+// lugar se borra; entre recto y tresillo se redondea al casillero más cercano.
+const M2_FAM = s => (s % 3 === 0 ? 'trip' : 'straight');   // 3 y 6 son tresillos
+function m2Remap(oSig, oSub, oMeas, nSig, nSub, nMeas) {
+  const oCpm = oSig * oSub, nCpm = nSig * nSub, nCols = nCpm * nMeas;
+  const out = Array.from({ length: M2_ROWS }, () => Array(nCols).fill(false));
+  const cross = M2_FAM(oSub) !== M2_FAM(nSub);
+  let dropped = 0, rounded = 0;
+  for (let r = 0; r < M2_ROWS; r++) {
+    const row = m2Pattern[r] || [];
+    for (let c = 0; c < row.length; c++) {
+      if (!row[c]) continue;
+      let bar = Math.floor(c / oCpm), beat = Math.floor((c % oCpm) / oSub);
+      if (bar >= nMeas || beat >= nSig) { dropped++; continue; }   // se achicó la métrica o los compases
+      const t = ((c % oCpm) % oSub) / oSub * nSub;
+      let idx = Math.round(t);
+      const exact = Math.abs(t - idx) < 1e-9;
+      if (!exact && !cross) { dropped++; continue; }               // bajó la subdivisión: no hay dónde ponerlo
+      if (idx >= nSub) { idx = 0; beat++; if (beat >= nSig) { beat = 0; bar++; } }
+      if (bar >= nMeas) { dropped++; continue; }
+      if (!exact) rounded++;
+      out[r][bar * nCpm + beat * nSub + idx] = true;
+    }
+  }
+  m2Pattern = out;
+  m2HistCols = null;            // el contenido cambió: el historial arranca de cero
+  if (dropped || rounded) {
+    const p = (n, s) => n + ' golpe' + (n === 1 ? '' : 's') + ' ' + (n === 1 ? s : s + 's');
+    showToast(dropped && rounded ? p(rounded,'redondeado') + ', ' + dropped + ' sin lugar'
+            : dropped ? p(dropped,'borrado') + ': no caen en la nueva cuadrícula'
+            : p(rounded,'redondeado'), 'info');
+  }
+}
+
+
+
 const M2_SUB_LABELS = {
   1: (bi, si) => si===0 ? String(bi+1) : '·',
   2: (bi, si) => si===0 ? String(bi+1) : '+',
@@ -3111,16 +3149,30 @@ function buildM2Grid(targetId = 'beatGridM2') {
   scroll.appendChild(inner);
   container.appendChild(scroll);
 
-  // líneas continuas entre compases, centradas en el hueco real
-  const top = HEADH + HEADGAP;
-  const bot = NUMH + HEADGAP + M2_ROWS*(M2_LANEH+M2_LANEGAP) - M2_LANEGAP;
+  // la geometría de las líneas de compás viaja con el contenedor: la sesión
+  // se arma oculta y hay que volver a dibujarlas cuando ya tiene medidas
+  container.dataset.blTop = HEADH + HEADGAP;
+  container.dataset.blH   = NUMH + HEADGAP + M2_ROWS*(M2_LANEH+M2_LANEGAP) - M2_LANEGAP;
+  container.dataset.blCol = LINE;
+  m2BarLines(targetId);
+}
+
+// líneas continuas entre compases, centradas en el hueco real
+function m2BarLines(targetId) {
+  const container = $(targetId); if (!container) return;
+  const inner = container.querySelector('.gscroll')?.firstElementChild; if (!inner) return;
+  inner.querySelectorAll('span[data-bl]').forEach(e => e.remove());
   const firstRow = inner.querySelectorAll('button[data-row="0"]');
+  if (!firstRow.length || !firstRow[0].offsetWidth) return;   // todavía sin layout: se redibuja al mostrarse
+  const cpm = m2TimeSig * m2Subdiv;
+  const top = container.dataset.blTop, h = container.dataset.blH, col = container.dataset.blCol;
   for (let m = 1; m < m2Measures; m++) {
     const prev = firstRow[m*cpm - 1], next = firstRow[m*cpm];
     if (!prev || !next) continue;
     const x = (prev.offsetLeft + prev.offsetWidth + next.offsetLeft) / 2;
     const ln = document.createElement('span');
-    ln.style.cssText = `position:absolute;left:${x.toFixed(1)}px;top:${top}px;height:${bot}px;width:1px;background:${LINE};`;
+    ln.dataset.bl = '1';
+    ln.style.cssText = `position:absolute;left:${x.toFixed(1)}px;top:${top}px;height:${h}px;width:1px;background:${col};`;
     inner.appendChild(ln);
   }
 }
@@ -3613,25 +3665,28 @@ function buildM2RampSteps() {
 
 $('timeSigPills')?.addEventListener('click', e => {
   const p = e.target.closest('[data-ts]'); if (!p) return;
-  m2TimeSig = +p.dataset.ts;
+  const _o = m2TimeSig; m2TimeSig = +p.dataset.ts;
   $('timeSigPills').querySelectorAll('[data-ts]').forEach(x =>
     x.classList.toggle('sel', +x.dataset.ts === m2TimeSig));
+  m2Remap(_o, m2Subdiv, m2Measures, m2TimeSig, m2Subdiv, m2Measures);
   buildM2Grid();
 });
 
 $('subdivPills')?.addEventListener('click', e => {
   const p = e.target.closest('[data-sub]'); if (!p) return;
-  m2Subdiv = +p.dataset.sub;
+  const _o = m2Subdiv; m2Subdiv = +p.dataset.sub;
   $('subdivPills').querySelectorAll('[data-sub]').forEach(x =>
     x.classList.toggle('sel', +x.dataset.sub === m2Subdiv));
+  m2Remap(m2TimeSig, _o, m2Measures, m2TimeSig, m2Subdiv, m2Measures);
   buildM2Grid();
 });
 
 $('measuresPills')?.addEventListener('click', e => {
   const p = e.target.closest('[data-measures]'); if (!p) return;
-  m2Measures = +p.dataset.measures;
+  const _o = m2Measures; m2Measures = +p.dataset.measures;
   $('measuresPills').querySelectorAll('[data-measures]').forEach(x =>
     x.classList.toggle('sel', +x.dataset.measures === m2Measures));
+  m2Remap(m2TimeSig, m2Subdiv, _o, m2TimeSig, m2Subdiv, m2Measures);
   buildM2Grid();
 });
 
@@ -4008,7 +4063,7 @@ $('svOk')?.addEventListener('click', () => {
 $('m1SaveSceneBtn')?.addEventListener('click', () => openSaveDialog(1, m1GetConfig()));
 
 //  Scenes y Projects (H9a)
-const APP_VERSION = '26.12.21.2305.20';   // año.mes.día.horaminuto.segundo
+const APP_VERSION = '26.12.22.0041.30';   // año.mes.día.horaminuto.segundo
 const SIN = SceneService.SIN;
 let scProject = SIN;      // project activo
 let scFilter  = 'all';    // all | 1 | 2
@@ -5987,7 +6042,13 @@ $('calApply')?.addEventListener('click', () => {
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;align-items:flex-start;will-change:transform;';
     const sep = document.createElement('span');
-    sep.style.cssText = `width:${M2_SEP}px;flex:none;`;
+    sep.style.cssText = `width:${M2_SEP}px;flex:none;position:relative;`;
+    const gEl = $$(gridId||'sessionBeatGrid');
+    if (gEl && gEl.dataset.blCol) {                 // el empalme lleva su línea de compás
+      const sl = document.createElement('span');
+      sl.style.cssText = `position:absolute;left:50%;top:${gEl.dataset.blTop}px;height:${gEl.dataset.blH}px;width:1px;background:${gEl.dataset.blCol};`;
+      sep.appendChild(sl);
+    }
     const copy = inner.cloneNode(true);
     copy.dataset.chain = '1';
     copy.querySelectorAll('button').forEach(b=>{ b.style.cursor='default'; b.tabIndex=-1; b.dataset.chainCell='1'; b.style.pointerEvents='none'; });
@@ -6063,6 +6124,7 @@ $('calApply')?.addEventListener('click', () => {
       setTimeout(()=>bar.style.transition='',60);
       $$('m2Session').classList.remove('sx-paused');
       $$('sx2End').classList.remove('open'); $$('sx2StopConfirm').classList.remove('open');
+      m2BarLines('sessionBeatGrid');   // recién ahora el grid tiene medidas
       m2ScrollInit();
       const _oc = session.onComplete;
       session.onComplete = ()=>{
