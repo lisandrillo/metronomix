@@ -3499,7 +3499,10 @@ function m2SetTestBtn(on){
   document.querySelectorAll('#m2Setup .crumb .gchip').forEach(b => { b.disabled = on; b.style.opacity = on ? '.4' : ''; });
   if(!on){
     if(window.m2ScrollStop) window.m2ScrollStop();
+    if(window.m2ScrollResetFlag) window.m2ScrollResetFlag();
     if($('beatGridM2')?.querySelector('[data-chain]')) buildM2Grid();
+    const gs = $('beatGridM2')?.querySelector('.gscroll');
+    if(gs){ gs.style.overflow=''; gs.style.overflowX='auto'; gs.style.overflowY='hidden'; }
     // borra el cursor que dejó la prueba
     document.querySelectorAll('#beatGridM2 button[data-row]').forEach(btn=>{ btn.style.boxShadow='none'; });
     m2RefreshGrid();
@@ -4063,7 +4066,7 @@ $('svOk')?.addEventListener('click', () => {
 $('m1SaveSceneBtn')?.addEventListener('click', () => openSaveDialog(1, m1GetConfig()));
 
 //  Scenes y Projects (H9a)
-const APP_VERSION = '26.12.22.0041.30';   // año.mes.día.horaminuto.segundo
+const APP_VERSION = '26.12.22.0058.45';   // año.mes.día.horaminuto.segundo
 const SIN = SceneService.SIN;
 let scProject = SIN;      // project activo
 let scFilter  = 'all';    // all | 1 | 2
@@ -6024,14 +6027,34 @@ $('calApply')?.addEventListener('click', () => {
     _gsLoop=false; _gsEl=null; _gsRow=null;
   }
   window.m2ScrollStop = m2ScrollStop;
-  let _gsPaused = false;
+  let _gsPaused = false, _gsGrid = null;
+  // Apagar el autoscroll devuelve el grid al scroll normal del dedo: se saca la
+  // copia encadenada (sus celdas no se pueden tocar) y se reactiva overflow-x.
   window.m2ScrollPause = v => {
-    _gsPaused = !!v;
-    if(!_gsPaused && _gsLoop && !_gsRaf) _gsRaf = requestAnimationFrame(m2ScrollFrame);
+    v = !!v;
+    if (v === _gsPaused) return;
+    _gsPaused = v;
+    if (v) {
+      if (_gsRaf) { cancelAnimationFrame(_gsRaf); _gsRaf = 0; }
+      if (_gsRow && _gsRow.isConnected && _gsEl) {
+        const sc = _gsEl, inner = _gsRow.firstElementChild, x = _gsPos;
+        sc.insertBefore(inner, _gsRow);
+        _gsRow.remove(); _gsRow = null; _gsLoop = false;
+        sc.style.overflow = ''; sc.style.overflowX = 'auto'; sc.style.overflowY = 'hidden';
+        sc.scrollLeft = x;                    // se queda donde estaba, sin saltos
+      }
+    } else if (_gsGrid) {
+      const x = _gsEl ? _gsEl.scrollLeft : 0;
+      m2ScrollInit(_gsGrid);                  // vuelve a encadenar
+      if (_gsLoop && _gsRow) {                // y retoma desde donde quedó la vista
+        _gsPos = x; _gsRow.style.transform = `translate3d(${-x}px,0,0)`;
+      }
+    }
   };
   function m2ScrollInit(gridId){
     m2ScrollStop();
-    const g=$$(gridId||'sessionBeatGrid'); if(!g) return;
+    _gsGrid = gridId || 'sessionBeatGrid';
+    const g=$$(_gsGrid); if(!g) return;
     _gsLap=0; _gsPrev=-1; _gsPos=0; _gsAnchor=0; _gsNext=0; _gsAnchorT=0; _gsRate=0;
     const sc = g.querySelector('.gscroll'); if(!sc) return;
     sc.scrollLeft = 0;
@@ -6079,6 +6102,7 @@ $('calApply')?.addEventListener('click', () => {
     _gsRaf = requestAnimationFrame(m2ScrollFrame);
   }
   window.m2ScrollInit = m2ScrollInit;
+  window.m2ScrollResetFlag = () => { _gsPaused = false; };
   window.m2SessionPos = function(col){
     const cpm = m2TimeSig*m2Subdiv;
     const pos = $$('sx2Pos');
