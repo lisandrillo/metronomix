@@ -40,11 +40,16 @@
 :root { --win:0px; --topin:env(safe-area-inset-top); }
 :root.ipadwin { --win:40px; --topin:calc(env(safe-area-inset-top) + var(--win)); }
 html, body { min-height:100dvh; background: var(--h9bg); color: var(--text); font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; }
-.app { max-width: 480px; margin: 0 auto; padding: var(--topin) calc(16px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
+.app { box-sizing:border-box; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; max-width: 480px; margin: 0 auto; padding: var(--topin) calc(16px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
 body.sx-dark .app { padding-bottom: 0; }
+/* iOS 26 difumina el borde de arriba de las apps instaladas, salvo que haya ahí un
+   elemento fijo, sólido, de ancho completo y de más de 10 px de alto */
+.topcap { position:fixed; top:0; left:0; right:0; height:calc(env(safe-area-inset-top) + 12px); background-color:#D9D9D5; z-index:75; pointer-events:none; }
+body.sx-dark .topcap { background-color:#050506; }
 
+#m1, #m2 { flex:1; min-width:0; display:flex; flex-direction:column; }
 /* Version toggle */
-.app-header { display:flex; align-items:center; gap:8px; padding:10px 0 8px; font-family:'Geist',-apple-system,sans-serif; }
+.app-header { display:flex; align-items:center; gap:8px; padding:14px 0 10px; font-family:'Geist',-apple-system,sans-serif; }
 .verseg { display:flex; background:var(--h9tl); border-radius:9px; padding:3px; gap:3px; }
 .verseg .vb { border:0; background:transparent; color:var(--h9mu); padding:7px 14px; border-radius:7px; font:500 12px 'Geist Mono',ui-monospace,monospace; letter-spacing:.08em; cursor:pointer; transition:background .15s,color .15s; }
 .verseg .vb.active { background:var(--h9ink); color:var(--h9tl); }
@@ -263,8 +268,8 @@ body.m2-focus #m2Setup .gridcard{box-shadow:0 10px 40px rgba(0,0,0,.35);}
 .sxend{text-align:center;}
 .sxend .big{font:600 24px 'Geist',sans-serif;margin:6px 0 4px;}
 /* ===== H9a — sesión (KO II) ===== */
-.sxsession{background:#050506;color:#F1EFEA;margin:0 -16px;padding:0 16px calc(16px + env(safe-area-inset-bottom));min-height:calc(100vh - var(--topin));min-height:calc(100dvh - var(--topin));font-family:'Geist',-apple-system,sans-serif;display:flex;flex-direction:column;}
-.sxsession .sxtop{display:flex;align-items:center;justify-content:space-between;padding:12px 0 10px;}
+.sxsession{background:#050506;color:#F1EFEA;margin:0 -16px;padding:0 16px calc(16px + env(safe-area-inset-bottom));flex:1;font-family:'Geist',-apple-system,sans-serif;display:flex;flex-direction:column;}
+.sxsession .sxtop{display:flex;align-items:center;justify-content:space-between;padding:16px 0 12px;}
 .sxsession .sxchip{font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.16em;color:#8A8A84;}
 .sxsession .sxstate{font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.16em;padding:5px 10px;border-radius:6px;background:#121214;color:#F1EFEA;}
 .sxsession .sxline{height:1px;background:#2A2A2E;}
@@ -289,7 +294,7 @@ body.m2-focus #m2Setup .gridcard{box-shadow:0 10px 40px rgba(0,0,0,.35);}
 .sxsession .bdot.on{background:#F1EFEA;}
 .sxsession .bdot.accent{width:20px;height:20px;}
 .sxsession .bdot.accent.on{background:#FF5A00;}
-.sxsession .sxgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.sxsession .sxgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px;}
 .sxsession .sxbar{height:6px;border-radius:3px;background:#1C1C20;margin-top:12px;overflow:hidden;}
 .sxsession .sxbar i{display:block;height:100%;background:#FF5A00;width:0%;transition:width .4s linear;}
 .sxsession .sxctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:16px;}
@@ -297,7 +302,6 @@ body.m2-focus #m2Setup .gridcard{box-shadow:0 10px 40px rgba(0,0,0,.35);}
 .sxsession .sxpause{background:#1C1C20;color:#F1EFEA;}
 .sxsession .sxstopb{background:#C62828;color:#fff;}
 .sxsession .sxsteps{margin-top:10px;background:#121214;border-radius:12px;padding:0 12px 6px;max-height:150px;overflow-y:auto;-webkit-overflow-scrolling:touch;}
-.sxsession .sxmain.has-list{justify-content:flex-start;}
 .sxsession .sxmain.has-list .sxsteps{flex:1 1 0;min-height:90px;max-height:none;}
 .sxsession .sxsteps::-webkit-scrollbar{width:0;}
 .sxsession .sthd{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;background:#121214;padding:12px 0 8px;border-bottom:1px solid #2A2A2E;font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.16em;color:#8A8A84;}
@@ -312,7 +316,28 @@ body.m2-focus #m2Setup .gridcard{box-shadow:0 10px 40px rgba(0,0,0,.35);}
 .sxsession .step-item.active i,.sxsession .step-item.active u{color:#FF5A00;opacity:.75;}
 .sxsession .sxcountin{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;}
 .sxsession .cilab{font:500 11px 'Geist Mono',monospace;letter-spacing:.2em;color:#8A8A84;margin-bottom:14px;}
-.sxsession .sxmain{display:flex;flex-direction:column;flex:1;justify-content:space-evenly;gap:6px;}
+.sxsession .sxmain{display:flex;flex-direction:column;flex:1;gap:10px;padding-top:14px;}
+.sxsession .sxmain>*{margin:0;}
+/* panel del tempo: en Fixed crece hasta llenar la pantalla y el número con él */
+.sxsession .sxhero{flex:1 0 auto;display:flex;flex-direction:column;gap:20px;padding:16px;}
+.sxsession .sxhero .sxlab{margin:0;}
+.sxsession .sxhero .segwrap{flex:1 0 auto;min-height:118px;height:0;align-items:center;justify-content:center;}
+.sxsession .sxhero .pulse{flex:none;margin:0;height:96px;}
+.sxsession .sxhero .pc.b{height:96px;}
+.sxsession .sxhero .pc.s{height:44px;}
+#m2SessionMain .sxhero{gap:10px;}
+#m2SessionMain .sxhero .segwrap{min-height:86px;}
+.sxsession .has-list .sxhero{flex:none;}
+.sxsession .has-list .sxhero .segwrap{flex:none;justify-content:flex-start;}
+.sxsession .has-list .sxhero .pulse,.sxsession .has-list .sxhero .pc.b{height:64px;}
+.sxsession .has-list .sxhero .pc.s{height:30px;}
+/* M2 en Speed Change es la pantalla con más cosas: todo un punto más compacto */
+#m2SessionMain.has-list{gap:8px;padding-top:10px;}
+#m2SessionMain.has-list .sxhero{padding:12px;gap:6px;}
+#m2SessionMain.has-list .sxhero .segwrap{min-height:56px;}
+#m2SessionMain.has-list .sxsteps{min-height:80px;}
+#m2SessionMain.has-list ~ .sxctl{padding-top:10px;}
+#m2SessionMain.has-list ~ .sxctl button{height:56px;}
 
 .sxsession .sxgwrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;}
 .sxsession .sxgwrap::-webkit-scrollbar{height:0;}
@@ -321,7 +346,7 @@ body.sx-dark{background:#050506;}
 body.sx-dark .toast{background:#121214!important;color:#F1EFEA!important;border-color:#2A2A2E!important;}
 /* ===== H9a — M1 ===== */
 :root{--h9bg:#D9D9D5;--h9tl:#EDEDEA;--h9card:#F6F6F3;--h9ink:#1A1A1A;--h9mu:#55554F;--h9or:#FF5A00;--h9line:#C9C9C3;}
-.h9{background:var(--h9bg);color:var(--h9ink);margin:0 -16px;padding:0 16px 6px;min-height:calc(100vh - 64px - var(--topin));min-height:calc(100dvh - 64px - var(--topin));font-family:'Geist',-apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;}
+.h9{background:var(--h9bg);color:var(--h9ink);margin:0 -16px;padding:0 16px;flex:1;font-family:'Geist',-apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;}
 .h9 .h9mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;}
 .h9-top{display:flex;align-items:center;justify-content:space-between;padding:2px 0 6px;}
 .h9-mod{font:500 11px/1 'Geist Mono',ui-monospace,monospace;letter-spacing:.14em;color:var(--h9mu);}
@@ -640,6 +665,7 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
 </head>
 <body>
 <audio id="silkeep" loop playsinline preload="auto" src="data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="></audio>
+<div class="topcap" aria-hidden="true"></div>
 <div class="toast" id="toast"></div>
 <div class="app">
   <!-- Header -->
@@ -868,7 +894,7 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
       </div>
 
       <div id="m1SessionMain" class="sxmain">
-        <div class="sxpanel" style="margin-top:14px">
+        <div class="sxpanel sxhero">
           <div class="sxlab"><span id="sxBpmLab">BPM</span><span id="sxMeter">4/4 · 8th</span></div>
           <div class="segwrap" id="segBpm"></div>
           <div class="pulse" id="beatDots"></div>
@@ -1130,7 +1156,7 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
       </div>
 
       <div id="m2SessionMain" class="sxmain">
-        <div class="sxpanel" style="margin-top:14px">
+        <div class="sxpanel sxhero">
           <div class="sxlab"><span id="sx2BpmLab">BPM</span><span id="sx2Meter">4/4 · 8th</span></div>
           <div class="segwrap" id="segBpm2"></div>
         </div>
@@ -4106,7 +4132,7 @@ function winInset(){
 }
 winInset(); addEventListener('resize', winInset);
 
-const APP_VERSION = '26.12.22.1932.26';   // año.mes.día.horaminuto.segundo
+const APP_VERSION = '26.12.22.2131.04';   // año.mes.día.horaminuto.segundo
 const SIN = SceneService.SIN;
 let scProject = SIN;      // project activo
 let scFilter  = 'all';    // all | 1 | 2
@@ -5795,6 +5821,24 @@ $('calApply')?.addEventListener('click', () => {
     el.innerHTML = [...t].map(c => c==='/' ? segSlash(color,hgt) : c===':' ? segColon(color,hgt) : c===' ' ? `<span style="width:${hgt*0.2}px"></span>` : segDigit(c,color,hgt)).join('');
   }
 
+  // alto del número grande: el mayor que entra en su panel. Con menos de tres
+  // cifras usa el tamaño de tres, para que no salte entre 99 y 100.
+  function segFit(el, text, min){
+    const w=el.clientWidth, H=el.clientHeight;
+    if(!w || !H) return min;
+    const ch=[...String(text)], unit=c=> c===':' ? 30/160 : c==='/' ? 60/160 : 100/160;
+    const units=Math.max(ch.reduce((a,c)=>a+unit(c),0), 3*100/160), gaps=4*(Math.max(ch.length,3)-1);
+    return Math.floor(Math.min(200, H, (w-gaps)/units));
+  }
+
+  // STEP y ROUND: 58 px, o menos si el texto es largo (10:00, 12/15)
+  function segSmall(el, text){
+    const max = el.closest('#m2SessionMain.has-list') ? 44 : 58, w=el.clientWidth;
+    if(!w) return max;
+    const ch=[...String(text)], u=ch.reduce((a,c)=>a+(c===':' ? 30 : c==='/' ? 60 : 100)/160,0);
+    return Math.floor(Math.min(max, (w-4*(ch.length-1))/u));
+  }
+
   // ---- puente: el motor escribe texto, nosotros lo pintamos ----
   const C_BPM='#F1EFEA', C_STEP='#4FD1E0', C_ROUND='#F2C94C', C_REST='#B88CFF';
   function isRest(){ return /rest/i.test($$('m1LiveBpm').textContent); }
@@ -5803,10 +5847,10 @@ $('calApply')?.addEventListener('click', () => {
     const t=$$('m1LiveTime').textContent.trim()||'--:--';
     if(isRest()){
       $$('sxBpmLab').textContent='REST';
-      segRender($$('segBpm'), t, C_REST, 118);
+      segRender($$('segBpm'), t, C_REST, segFit($$('segBpm'),t,118));
     }else{
       $$('sxBpmLab').textContent='BPM';
-      segRender($$('segBpm'), v, C_BPM, 118);
+      segRender($$('segBpm'), v, C_BPM, segFit($$('segBpm'),v,118));
     }
   }
   function paintTime(){
@@ -5814,10 +5858,10 @@ $('calApply')?.addEventListener('click', () => {
     if(isRest()){
       const nx=(session.steps||[])[(session.current??0)+1];
       lab.textContent='SIGUE';
-      segRender($$('segTime'), nx && !nx.isRest ? String(nx.bpm) : '--', C_STEP, 58);
+      segRender($$('segTime'), nx && !nx.isRest ? String(nx.bpm) : '--', C_STEP, segSmall($$('segTime'), nx && !nx.isRest ? String(nx.bpm) : '--'));
     }else{
       lab.textContent='STEP';
-      segRender($$('segTime'), $$('m1LiveTime').textContent.trim()||'--:--', C_STEP, 58);
+      segRender($$('segTime'), $$('m1LiveTime').textContent.trim()||'--:--', C_STEP, segSmall($$('segTime'), $$('m1LiveTime').textContent.trim()||'--:--'));
     }
   }
   function paintTotal(){
@@ -5830,7 +5874,7 @@ $('calApply')?.addEventListener('click', () => {
   function paintRound(){
     const r=$$('roundInd').textContent.trim();
     const m=r.match(/(\d+)\s*\/\s*(\d+)/);
-    segRender($$('segRound'), m ? m[1]+'/'+m[2] : '--', C_ROUND, 58);
+    segRender($$('segRound'), m ? m[1]+'/'+m[2] : '--', C_ROUND, segSmall($$('segRound'), m ? m[1]+'/'+m[2] : '--'));
   }
   ['m1LiveBpm','m1LiveTime','m1TotalTime','roundInd'].forEach(id=>{
     new MutationObserver(()=>{ paintBpm(); paintTime(); paintTotal(); paintRound(); })
@@ -6135,17 +6179,17 @@ $('calApply')?.addEventListener('click', () => {
   function m2PaintBpm(){
     const v=$$('m2LiveBpm').textContent.trim();
     const t=$$('m2LiveTime').textContent.trim()||'--:--';
-    if(m2IsRest()){ $$('sx2BpmLab').textContent='REST'; segRender($$('segBpm2'), t, C_REST, 86); }
-    else { $$('sx2BpmLab').textContent='BPM'; segRender($$('segBpm2'), v, C_BPM, 86); }
+    if(m2IsRest()){ $$('sx2BpmLab').textContent='REST'; segRender($$('segBpm2'), t, C_REST, segFit($$('segBpm2'),t,86)); }
+    else { $$('sx2BpmLab').textContent='BPM'; segRender($$('segBpm2'), v, C_BPM, segFit($$('segBpm2'),v,86)); }
   }
   function m2PaintTime(){
     if(m2IsRest()){
       const nx=(session.steps||[])[(session.current??0)+1];
       $$('sx2StepLab').textContent='SIGUE';
-      segRender($$('segTime2'), nx && !nx.isRest ? String(nx.bpm) : '--', C_STEP, 58);
+      segRender($$('segTime2'), nx && !nx.isRest ? String(nx.bpm) : '--', C_STEP, segSmall($$('segTime2'), nx && !nx.isRest ? String(nx.bpm) : '--'));
     }else{
       $$('sx2StepLab').textContent='STEP';
-      segRender($$('segTime2'), $$('m2LiveTime').textContent.trim()||'--:--', C_STEP, 58);
+      segRender($$('segTime2'), $$('m2LiveTime').textContent.trim()||'--:--', C_STEP, segSmall($$('segTime2'), $$('m2LiveTime').textContent.trim()||'--:--'));
     }
   }
   function m2PaintTotal(){
@@ -6157,7 +6201,7 @@ $('calApply')?.addEventListener('click', () => {
   }
   function m2PaintRound(){
     const m=$$('round2Ind').textContent.trim().match(/(\d+)\s*\/\s*(\d+)/);
-    segRender($$('segRound2'), m ? m[1]+'/'+m[2] : '--', C_ROUND, 58);
+    segRender($$('segRound2'), m ? m[1]+'/'+m[2] : '--', C_ROUND, segSmall($$('segRound2'), m ? m[1]+'/'+m[2] : '--'));
   }
   function m2PaintAll(){ m2PaintBpm(); m2PaintTime(); m2PaintTotal(); m2PaintRound(); }
   ['m2LiveBpm','m2LiveTime','m2TotalTime','round2Ind'].forEach(id=>{
@@ -6330,6 +6374,11 @@ $('calApply')?.addEventListener('click', () => {
     $$('sx2End').classList.remove('open');
     $$('m2StopBtn').dataset.ok='1'; $$('m2StopBtn').click(); delete $$('m2StopBtn').dataset.ok;
   });
+
+  if(window.ResizeObserver){
+    new ResizeObserver(()=>requestAnimationFrame(paintBpm)).observe($$('segBpm'));
+    new ResizeObserver(()=>requestAnimationFrame(m2PaintBpm)).observe($$('segBpm2'));
+  }
 
   h9SetMode('fixed');
   h9SetMode2('fixed');
