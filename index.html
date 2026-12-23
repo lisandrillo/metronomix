@@ -36,8 +36,11 @@
     --success-bg: #172809; --success-text: #97c459; --success-border: #3b6d11;
   }
 }
+/* --win: lugar para los botones de ventana de iPadOS (cerrar, minimizar, maximizar) */
+:root { --win:0px; --topin:env(safe-area-inset-top); }
+:root.ipadwin { --win:40px; --topin:calc(env(safe-area-inset-top) + var(--win)); }
 html, body { min-height:100dvh; background: var(--h9bg); color: var(--text); font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; }
-.app { max-width: 480px; margin: 0 auto; padding: env(safe-area-inset-top) calc(16px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
+.app { max-width: 480px; margin: 0 auto; padding: var(--topin) calc(16px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
 body.sx-dark .app { padding-bottom: 0; }
 
 /* Version toggle */
@@ -150,7 +153,7 @@ body.m2-focus #m2Setup .gridcard{box-shadow:0 10px 40px rgba(0,0,0,.35);}
 .round-ind { font-size: 13px; font-weight: 500; color: var(--text3); text-align: center; min-height: 18px; margin-bottom: 4px; }
 .round-ind span { color: var(--text); }
 .phase-ind span { font-weight: 500; color: var(--text); }
-.toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-90px); max-width: calc(100% - 32px); border-radius: 10px; border: 0; padding: 12px 16px; font-family: 'Geist', -apple-system, sans-serif; font-size: 14px; text-align: left; z-index: 999; transition: transform .22s cubic-bezier(.2,.8,.3,1), opacity .22s ease; opacity: 0; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #1A1A1A; color: #F1EFEA; box-shadow: 0 8px 28px rgba(0,0,0,.22); display: flex; align-items: center; gap: 10px; }
+.toast { position: fixed; top: calc(16px + var(--topin)); left: 50%; transform: translateX(-50%) translateY(-90px); max-width: calc(100% - 32px); border-radius: 10px; border: 0; padding: 12px 16px; font-family: 'Geist', -apple-system, sans-serif; font-size: 14px; text-align: left; z-index: 999; transition: transform .22s cubic-bezier(.2,.8,.3,1), opacity .22s ease; opacity: 0; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #1A1A1A; color: #F1EFEA; box-shadow: 0 8px 28px rgba(0,0,0,.22); display: flex; align-items: center; gap: 10px; }
 .toast::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--h9or); flex: none; }
 .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 .toast.success::before { background: #4ADE80; }
@@ -260,7 +263,7 @@ body.m2-focus #m2Setup .gridcard{box-shadow:0 10px 40px rgba(0,0,0,.35);}
 .sxend{text-align:center;}
 .sxend .big{font:600 24px 'Geist',sans-serif;margin:6px 0 4px;}
 /* ===== H9a — sesión (KO II) ===== */
-.sxsession{background:#050506;color:#F1EFEA;margin:0 -16px;padding:0 16px calc(16px + env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;font-family:'Geist',-apple-system,sans-serif;display:flex;flex-direction:column;}
+.sxsession{background:#050506;color:#F1EFEA;margin:0 -16px;padding:0 16px calc(16px + env(safe-area-inset-bottom));min-height:calc(100vh - var(--topin));min-height:calc(100dvh - var(--topin));font-family:'Geist',-apple-system,sans-serif;display:flex;flex-direction:column;}
 .sxsession .sxtop{display:flex;align-items:center;justify-content:space-between;padding:12px 0 10px;}
 .sxsession .sxchip{font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.16em;color:#8A8A84;}
 .sxsession .sxstate{font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.16em;padding:5px 10px;border-radius:6px;background:#121214;color:#F1EFEA;}
@@ -270,10 +273,13 @@ body.m2-focus #m2Setup .gridcard{box-shadow:0 10px 40px rgba(0,0,0,.35);}
 .sxsession .segwrap{display:flex;gap:4px;align-items:flex-end;}
 .sxsession .segwrap svg{display:block;}
 
-.sxsession .pulse{display:flex;gap:7px;justify-content:flex-start;align-items:flex-end;height:44px;margin:14px 0 2px;}
-.sxsession .pulse .pc{flex:1 1 0;min-width:5px;max-width:24px;border-radius:3px;background:#1C1C20;transition:background .04s;}
-.sxsession .pulse .pc.b{height:44px;}
-.sxsession .pulse .pc.s{height:18px;}
+.sxsession .pulse{display:flex;gap:7px;align-items:flex-end;height:64px;margin:14px 0 2px;}
+.sxsession .pulse.many{gap:4px;}
+.sxsession .pulse.max{gap:3px;}
+.sxsession .pulse .pc{flex:1 1 0;min-width:0;border-radius:5px;background:#1C1C20;transition:background .04s;}
+.sxsession .pulse .pc.b{height:64px;}
+.sxsession .pulse .pc.s{height:30px;}
+.sxsession .pulse.max .pc{border-radius:3px;}
 .sxsession .pulse .pc.on{background:#F1EFEA;}
 .sxsession .pulse .pc.b1.on{background:#FF5A00;}
 .sxsession .pulse .pc.acc{box-shadow:inset 0 0 0 2px #B88CFF;}
@@ -290,10 +296,11 @@ body.m2-focus #m2Setup .gridcard{box-shadow:0 10px 40px rgba(0,0,0,.35);}
 .sxsession .sxctl button{height:64px;border:0;border-radius:10px;cursor:pointer;font:500 13px 'Geist Mono',monospace;letter-spacing:.18em;display:flex;align-items:center;justify-content:center;gap:8px;}
 .sxsession .sxpause{background:#1C1C20;color:#F1EFEA;}
 .sxsession .sxstopb{background:#C62828;color:#fff;}
-.sxsession .sxsteps{margin-top:10px;background:#121214;border-radius:12px;padding:6px 12px;max-height:150px;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.sxsession .sxsteps{margin-top:10px;background:#121214;border-radius:12px;padding:0 12px 6px;max-height:150px;overflow-y:auto;-webkit-overflow-scrolling:touch;}
 .sxsession .sxmain.has-list{justify-content:flex-start;}
 .sxsession .sxmain.has-list .sxsteps{flex:1 1 0;min-height:90px;max-height:none;}
 .sxsession .sxsteps::-webkit-scrollbar{width:0;}
+.sxsession .sthd{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;background:#121214;padding:12px 0 8px;border-bottom:1px solid #2A2A2E;font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.16em;color:#8A8A84;}
 .sxsession .step-item{display:flex;align-items:baseline;gap:10px;font:500 15px 'Geist Mono',monospace;color:#6E6E68;padding:11px 2px;border-bottom:1px solid #1C1C20;}
 .sxsession .step-item i{font-style:normal;font-size:11px;color:#45454A;min-width:22px;}
 .sxsession .step-item b{font-weight:500;flex:1;}
@@ -314,10 +321,20 @@ body.sx-dark{background:#050506;}
 body.sx-dark .toast{background:#121214!important;color:#F1EFEA!important;border-color:#2A2A2E!important;}
 /* ===== H9a — M1 ===== */
 :root{--h9bg:#D9D9D5;--h9tl:#EDEDEA;--h9card:#F6F6F3;--h9ink:#1A1A1A;--h9mu:#55554F;--h9or:#FF5A00;--h9line:#C9C9C3;}
-.h9{background:var(--h9bg);color:var(--h9ink);margin:0 -16px;padding:0 16px 6px;min-height:calc(100vh - 64px);min-height:calc(100dvh - 64px);font-family:'Geist',-apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;}
+.h9{background:var(--h9bg);color:var(--h9ink);margin:0 -16px;padding:0 16px 6px;min-height:calc(100vh - 64px - var(--topin));min-height:calc(100dvh - 64px - var(--topin));font-family:'Geist',-apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;}
 .h9 .h9mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;}
 .h9-top{display:flex;align-items:center;justify-content:space-between;padding:2px 0 6px;}
 .h9-mod{font:500 11px/1 'Geist Mono',ui-monospace,monospace;letter-spacing:.14em;color:var(--h9mu);}
+.h9-top.has-sc{padding:0 0 6px;}
+.h9-top.has-sc .h9-mod{display:none;}
+.scact{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:34px;padding:0 3px 0 12px;border-radius:9px;background:var(--h9tl);}
+.scact .k{font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.14em;color:var(--h9mu);}
+.scact b{flex:1;min-width:0;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.scact button{height:28px;border:0;border-radius:7px;cursor:pointer;flex:none;font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.1em;color:var(--h9mu);background:none;}
+.scact .up{padding:0 10px;background:var(--h9or);color:#1A1A1A;}
+.scact .x{width:32px;font-size:13px;letter-spacing:0;}
+.sxsession .sxchip.sc{color:#F1EFEA;letter-spacing:.06em;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.sxsession .sxchip.sc i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF5A00;margin-left:8px;}
 .h9-gear{width:40px;height:40px;border-radius:10px;background:var(--h9tl);border:0;color:var(--h9ink);font-size:16px;cursor:pointer;}
 .h9-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}
 .h9-mode{border:0;cursor:pointer;text-align:left;height:54px;border-radius:10px;background:var(--h9tl);color:var(--h9ink);padding:9px 12px;display:flex;flex-direction:column;justify-content:space-between;font-family:inherit;}
@@ -345,6 +362,8 @@ body.sx-dark .toast{background:#121214!important;color:#F1EFEA!important;border-
 .h9-ctl button.tap{background:var(--h9ink);color:var(--h9tl);font:500 13px 'Geist Mono',monospace;letter-spacing:.2em;}
 .h9-strip{margin:8px 0 0;padding:5px 6px;border-radius:10px;background:var(--h9tl);}
 .h9-strip .hd{padding:0 8px 4px;display:flex;justify-content:space-between;font:400 10px 'Geist Mono',monospace;color:var(--h9mu);}
+.h9-strip .hd b{font-weight:600;font-size:12px;color:var(--h9ink);margin-left:8px;}
+.h9-strip .hd{align-items:baseline;}
 .h9-strip .cells{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;}
 .h9-strip .cells::-webkit-scrollbar{height:5px}.h9-strip .cells::-webkit-scrollbar-thumb{background:#B6B6B0;border-radius:3px}
 .h9-strip .c{flex:0 0 auto;min-width:52px;text-align:center;}
@@ -494,7 +513,7 @@ body.sx-dark .toast{background:#121214!important;color:#F1EFEA!important;border-
 .fsx{position:fixed;inset:0;z-index:70;background:var(--h9bg);font-family:'Geist',-apple-system,sans-serif;color:var(--h9ink);display:none;flex-direction:column;}
 .fsx.open{display:flex;}
 .fsx > *{width:100%;max-width:480px;margin-left:auto;margin-right:auto;}
-.fsx .fsbar{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;flex:none;}
+.fsx .fsbar{display:flex;align-items:center;gap:10px;padding:calc(14px + var(--topin)) 16px 10px;flex:none;}
 .fsx .fstitle{flex:1;font:500 12px 'Geist Mono',ui-monospace,monospace;letter-spacing:.22em;}
 .fsx .fsx-x{width:34px;height:34px;border:0;border-radius:8px;background:var(--h9tl);color:var(--h9ink);font-size:15px;cursor:pointer;}
 .fsx .fsbody{flex:1;overflow-y:auto;padding:0 16px 28px;-webkit-overflow-scrolling:touch;}
@@ -514,6 +533,10 @@ body.sx-dark .toast{background:#121214!important;color:#F1EFEA!important;border-
 .bdots i.one.on{background:var(--h9ink);}
 .taphit{width:100%;height:150px;border:2px dashed var(--h9line);border-radius:14px;background:var(--h9card);color:var(--h9mu);font:500 13px 'Geist Mono',ui-monospace,monospace;letter-spacing:.12em;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
 .taphit.live{border-color:var(--h9or);color:var(--h9ink);}
+.taphit.test{border-style:solid;}
+.taphit.flash{background:var(--h9or);border-color:var(--h9or);color:#1A1A1A;}
+#calScreen .h9-ctl button:disabled{opacity:.4;}
+#calDots{margin:14px 0 16px;}
 .taphit b{font:500 30px 'Geist Mono',ui-monospace,monospace;letter-spacing:0;}
 .cgroup{background:var(--h9card);border-radius:12px;overflow:hidden;}
 .cgroup .brd{border-top:1px solid var(--h9line);}
@@ -542,7 +565,7 @@ body.sx-dark .toast{background:#121214!important;color:#F1EFEA!important;border-
 /* ===== Scenes y Projects (H9a) ===== */
 #scScreen{position:fixed;inset:0;z-index:70;background:var(--h9bg);font-family:'Geist',-apple-system,sans-serif;color:var(--h9ink);display:flex;flex-direction:column;}
 #scScreen > *{width:100%;max-width:480px;margin-left:auto;margin-right:auto;}
-#scScreen .scbar{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;}
+#scScreen .scbar{display:flex;align-items:center;gap:10px;padding:calc(14px + var(--topin)) 16px 10px;}
 #scScreen .sctitle{flex:1;font:500 12px 'Geist Mono',ui-monospace,monospace;letter-spacing:.22em;}
 #scScreen .scx{width:34px;height:34px;border:0;border-radius:8px;background:var(--h9tl);color:var(--h9ink);font-size:15px;cursor:pointer;}
 #scScreen .scie{height:34px;padding:0 12px;border:0;border-radius:8px;background:var(--h9tl);color:var(--h9ink);font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.12em;cursor:pointer;}
@@ -639,7 +662,7 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
   </div>
   <div id="m1">
     <div id="m1Setup" class="h9">
-      <div class="h9-top"><div class="h9-mod">M1 / METRONOME</div></div>
+      <div class="h9-top"><div class="h9-mod">M1 / METRONOME</div><div class="scact" id="scAct1" style="display:none"><span class="k">ESCENA</span><b></b><button type="button" class="up" data-scup="1" style="display:none">ACTUALIZAR</button><button type="button" class="x" data-scx="1" aria-label="Dejar la escena">✕</button></div></div>
       <div class="h9-modes" id="m1ModeRow">
         <button class="h9-mode on mode-btn active" data-mode="fixed"><span>FIXED<i class="h9-dot" id="m1DotF"></i></span><b id="m1ModeFixedVal">120 BPM</b></button>
         <button class="h9-mode mode-btn" data-mode="ramp"><span>SPEED CHANGE<i class="h9-dot" id="m1DotR" style="display:none"></i></span><b id="m1ModeRampVal">80 → 135</b></button>
@@ -732,7 +755,7 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
     <div class="h9-sheet" id="shStepDur">
       <div class="h9-grip"></div>
       <div class="h9-shead"><div class="h9-stitle">DURACIÓN DEL STEP</div><button class="h9-done">LISTO</button></div>
-      <div class="h9-pset tm" data-tset="sdu"><button type="button" data-s="15">0:15</button><button type="button" data-s="30">0:30</button><button type="button" data-s="60">1:00</button><button type="button" data-s="120">2:00</button><button type="button" data-s="180">3:00</button><button type="button" data-s="300">5:00</button></div><div class="whlab"><span>MIN</span><span>SEG</span></div><div class="wh" data-wgrp="sdu" data-maxmin="60"><div class="whband"></div><div class="whcol" data-part="min"></div><div class="whcol" data-part="sec"></div></div><input type="number" id="stepDurMins" value="1" min="0" max="60" style="display:none"><input type="number" id="stepDurSecs" value="0" min="0" max="59" style="display:none">
+      <div class="h9-pset tm" data-tset="sdu"><button type="button" data-s="30">0:30</button><button type="button" data-s="60">1:00</button><button type="button" data-s="90">1:30</button><button type="button" data-s="120">2:00</button><button type="button" data-s="180">3:00</button><button type="button" data-s="300">5:00</button></div><div class="whlab"><span>MIN</span><span>SEG</span></div><div class="wh" data-wgrp="sdu" data-maxmin="60"><div class="whband"></div><div class="whcol" data-part="min"></div><div class="whcol" data-part="sec"></div></div><input type="number" id="stepDurMins" value="1" min="0" max="60" style="display:none"><input type="number" id="stepDurSecs" value="0" min="0" max="59" style="display:none">
       <div class="h9-foot" id="shStepsFoot"></div>
       <div style="display:none" id="m1StepDurRow"></div>
       <div style="display:none" id="m1StepBarsRow"><input type="range" id="stepBars" min="1" max="32" value="4"><input type="number" id="stepBarsBox" value="4"></div>
@@ -835,7 +858,7 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
 
     <!-- Session M1 -->
     <div id="m1Session" class="sxsession" style="display:none;">
-      <div class="sxtop"><div style="display:flex;align-items:center"><div class="sxchip">M1 / METRONOME</div><div class="sxchipphase" id="sxPhase" style="display:none">ANCLA</div></div><div class="sxstate" id="sxState">FIXED</div></div>
+      <div class="sxtop"><div style="display:flex;align-items:center;min-width:0;flex:1;margin-right:10px"><div class="sxchip" id="sxSc1">M1 / METRONOME</div><div class="sxchipphase" id="sxPhase" style="display:none">ANCLA</div></div><div class="sxstate" id="sxState">FIXED</div></div>
       <div class="sxline"></div>
 
       <div id="countInDisplay" class="sxcountin" style="display:none;">
@@ -867,7 +890,7 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
           <div class="sxbar"><i id="sxBar"></i></div>
         </div>
 
-        <div class="sxsteps" id="m1ProgressCard"><div id="m1StepsList"></div></div>
+        <div class="sxsteps" id="m1ProgressCard"><div class="sthd"><span>TEMPOS</span><span id="m1StepsCount"></span></div><div id="m1StepsList"></div></div>
 
         <div style="display:none">
           <div id="m1LiveBpm">80</div><div id="m1LiveTime">—</div><div id="m1TotalTime"></div>
@@ -900,7 +923,7 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
     </div>
     <div class="h9-sheet" id="shM2StepDur">
       <div class="h9-grip"></div><div class="h9-shead"><div class="h9-stitle">DURACIÓN DEL STEP</div><button class="h9-done">LISTO</button></div>
-      <div class="h9-pset tm" data-tset="m2s"><button type="button" data-s="15">0:15</button><button type="button" data-s="30">0:30</button><button type="button" data-s="60">1:00</button><button type="button" data-s="120">2:00</button><button type="button" data-s="180">3:00</button><button type="button" data-s="300">5:00</button></div>
+      <div class="h9-pset tm" data-tset="m2s"><button type="button" data-s="30">0:30</button><button type="button" data-s="60">1:00</button><button type="button" data-s="90">1:30</button><button type="button" data-s="120">2:00</button><button type="button" data-s="180">3:00</button><button type="button" data-s="300">5:00</button></div>
       <div class="whlab"><span>MIN</span><span>SEG</span></div>
       <div class="wh" data-wgrp="m2s" data-maxmin="60"><div class="whband"></div><div class="whcol"></div><div class="whcol"></div></div>
       <input type="number" id="m2StepDurMins" value="1" min="0" max="60" style="display:none"><input type="number" id="m2StepDurSecs" value="0" min="0" max="59" style="display:none">
@@ -988,7 +1011,7 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
   <div id="m2" style="display:none;">
     <!-- Setup M2 -->
     <div id="m2Setup" class="h9">
-      <div class="h9-top"><div class="h9-mod">M2 / THE GRID</div></div>
+      <div class="h9-top"><div class="h9-mod">M2 / THE GRID</div><div class="scact" id="scAct2" style="display:none"><span class="k">ESCENA</span><b></b><button type="button" class="up" data-scup="2" style="display:none">ACTUALIZAR</button><button type="button" class="x" data-scx="2" aria-label="Dejar la escena">✕</button></div></div>
       <div class="h9-modes" id="m2ModeRow">
         <button class="h9-mode on mode-btn active" data-mode="fixed"><span>FIXED<i class="h9-dot" id="m2DotF"></i></span><b id="m2ModeFixedVal">96 BPM</b></button>
         <button class="h9-mode mode-btn" data-mode="ramp"><span>SPEED CHANGE<i class="h9-dot" id="m2DotR" style="display:none"></i></span><b id="m2ModeRampVal">80 → 135</b></button>
@@ -1097,7 +1120,7 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
 
     <!-- Session M2 -->
     <div id="m2Session" class="sxsession" style="display:none;">
-      <div class="sxtop"><div style="display:flex;align-items:center"><div class="sxchip">M2 / THE GRID</div></div><div class="sxstate" id="sx2State">FIXED</div></div>
+      <div class="sxtop"><div style="display:flex;align-items:center;min-width:0;flex:1;margin-right:10px"><div class="sxchip" id="sxSc2">M2 / THE GRID</div></div><div class="sxstate" id="sx2State">FIXED</div></div>
       <div class="sxline"></div>
 
       <div id="m2CountInDisplay" class="sxcountin" style="display:none;">
@@ -1136,7 +1159,7 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
           <div class="sxbar"><i id="sx2Prog"></i></div>
         </div>
 
-        <div class="sxsteps" id="m2ProgressCard"><div id="m2StepsList"></div></div>
+        <div class="sxsteps" id="m2ProgressCard"><div class="sthd"><span>TEMPOS</span><span id="m2StepsCount"></span></div><div id="m2StepsList"></div></div>
 
         <div style="display:none">
           <div id="m2LiveBpm">80</div><div id="m2LiveTime">—</div><div id="m2TotalTime"></div><div id="round2Ind"></div>
@@ -1254,6 +1277,7 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
     <button class="taphit" id="calPad"><b id="calCount">8</b><span id="calHint">TOCÁ PARA EMPEZAR</span></button>
     <div class="h9-sec">RESULTADO</div>
     <div class="bigbox" id="calResTile"><span class="lab">RETRASO MEDIDO</span><span class="bigms"><span id="calRes">—</span><small>MS</small></span></div>
+    <div class="h9-ctl"><button type="button" id="calMinus" aria-label="Bajar 5 ms" disabled>−</button><button type="button" id="calTest" class="tap" disabled>PROBAR</button><button type="button" id="calPlus" aria-label="Subir 5 ms" disabled>+</button></div>
     <div class="h9-foot" id="calFoot">Todavía no hay medición.</div>
     <div class="h9-two"><button class="btn-quiet" id="calAgain">REPETIR</button><button class="btn-go" id="calApply" disabled>USAR ESTE VALOR</button></div>
   </div>
@@ -2685,6 +2709,8 @@ function buildStepsList(steps, listId) {
     }
     list.appendChild(el);
   });
+  const cnt = $(listId.replace('List', 'Count'));
+  if (cnt) cnt.textContent = n + (n === 1 ? ' step' : ' steps');
 }
 
 function updateActiveStep(listId, idx) {
@@ -4024,6 +4050,7 @@ let _pendSaveProj = null;
 function openSaveDialog(mode, config) {
   _pendingSceneConfig = config;
   _pendingSceneMode   = mode;
+  if (scActive[mode]) _pendSaveProj = scActive[mode].project;
   _pendSaveProj = _pendSaveProj && scenes.projects().some(p => p.id === _pendSaveProj) ? _pendSaveProj : SceneService.SIN;
   $('svName').value = '';
   svRefresh();
@@ -4059,6 +4086,7 @@ $('svName')?.addEventListener('keydown', e => { if (e.key === 'Enter' && !$('svO
 $('svOk')?.addEventListener('click', () => {
   const name = $('svName').value.trim(); if (!name) return;
   scenes.save(name, _pendingSceneMode, _pendingSceneConfig, _pendSaveProj);
+  scSetActive(_pendingSceneMode, name, _pendSaveProj);
   shClose('shSave');
   showToast(`"${name}" guardada en ${scenes.projectName(_pendSaveProj)}`, 'success');
   if ($('scScreen').style.display !== 'none') { scProject = _pendSaveProj; scRender(); }
@@ -4066,7 +4094,19 @@ $('svOk')?.addEventListener('click', () => {
 $('m1SaveSceneBtn')?.addEventListener('click', () => openSaveDialog(1, m1GetConfig()));
 
 //  Scenes y Projects (H9a)
-const APP_VERSION = '26.12.22.0058.45';   // año.mes.día.horaminuto.segundo
+// iPad en ventana: iPadOS dibuja sus tres botones encima de la esquina superior
+// izquierda de la app y no avisa dónde están, así que se les deja una franja libre.
+function winInset(){
+  const ipad = /iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const app  = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const S = Math.min(screen.width, screen.height), L = Math.max(screen.width, screen.height);
+  const near = (a, b) => Math.abs(a - b) <= 60;
+  const full = (near(innerWidth, S) && near(innerHeight, L)) || (near(innerWidth, L) && near(innerHeight, S));
+  document.documentElement.classList.toggle('ipadwin', ipad && app && !full);
+}
+winInset(); addEventListener('resize', winInset);
+
+const APP_VERSION = '26.12.22.1932.26';   // año.mes.día.horaminuto.segundo
 const SIN = SceneService.SIN;
 let scProject = SIN;      // project activo
 let scFilter  = 'all';    // all | 1 | 2
@@ -4117,12 +4157,12 @@ function scSummary(sc){
   if (ramp){
     const from = c.startBpm ?? 80, to = c.endBpm ?? 120;
     const stepSec = (c.stepDurMins ?? 1)*60 + (c.stepDurSecs ?? 0);
-    const steps = Math.max(1, Math.floor(Math.abs(to-from) / Math.max(1, c.stepSize ?? 1)) + 1);
+    const steps = Math.max(1, Math.ceil(Math.abs(to-from) / Math.max(1, c.stepSize ?? 1)) + 1);
     a.push(`${from} → ${to} BPM`, `${to >= from ? '+' : '−'}${Math.abs(c.stepSize ?? 1)} cada ${scMs(stepSec)}`);
     const restSec = c.rampRestEnabled ? (c.rampRestDur ?? 30) : 0;
     b.push(`${steps} steps`);
     if (restSec) b.push(`rest ${scMs(restSec)}`);
-    b.push(`total ${scMs(steps*stepSec + Math.max(0, steps-1)*restSec)}`);
+    b.push(`total ${scMs(steps*(stepSec + restSec))}`);
   } else {
     const roundSec = (c.durationMins ?? 0)*60 + (c.durationSecs ?? 0);
     const rounds = c.rounds ?? 1;
@@ -4130,7 +4170,7 @@ function scSummary(sc){
     a.push(`${sc.mode === 2 ? (c.bpm ?? 120) : (c.bpm ?? 120)} BPM`);
     b.push(`${rounds} ${rounds === 1 ? 'round' : 'rounds'} × ${scMs(roundSec)}`);
     if (restSec) b.push(`rest ${scMs(restSec)}`);
-    b.push(`total ${scMs(rounds*roundSec + Math.max(0, rounds-1)*restSec)}`);
+    b.push(`total ${scMs(rounds*(roundSec + restSec))}`);
   }
 
   a.push(sig);
@@ -4267,6 +4307,50 @@ function scPick(title, sub, options, cb){
   shOpen('shPick');
 }
 
+// ---------- escena vigente ----------
+// La última escena cargada o guardada en cada módulo sigue vigente hasta cerrarla.
+// base = configuración tal como quedó al cargar; si difiere, hay cambios sin guardar.
+const scActive = { 1: null, 2: null };
+const scGetCfg = mode => mode === 2 ? m2GetConfig() : m1GetConfig();
+function scSetActive(mode, name, project){
+  scActive[mode] = name ? { name, project, base: JSON.stringify(scGetCfg(mode)) } : null;
+  scPaintActive();
+}
+function scPaintActive(){
+  [1, 2].forEach(mode => {
+    let a = scActive[mode];
+    if (a && !scenes.load(a.name, mode, a.project)) a = scActive[mode] = null;   // la borraron
+    const bar = $('scAct' + mode), chip = $('sxSc' + mode);
+    bar.style.display = a ? '' : 'none';
+    bar.parentElement.classList.toggle('has-sc', !!a);
+    chip.classList.toggle('sc', !!a);
+    if (!a) { chip.textContent = mode === 2 ? 'M2 / THE GRID' : 'M1 / METRONOME'; return; }
+    const dirty = JSON.stringify(scGetCfg(mode)) !== a.base;
+    bar.querySelector('b').textContent = a.name;
+    bar.querySelector('.up').style.display = dirty ? '' : 'none';
+    chip.textContent = `M${mode} · ${a.name}`;
+    if (dirty) chip.appendChild(document.createElement('i'));
+  });
+}
+const scIsActive = s => { const a = scActive[s.mode]; return !!a && a.name === s.name && a.project === s.project; };
+function scLoadScene(s){
+  if (s.mode === 2) { switchVer(2); m2ApplyConfig(s.config); } else { switchVer(1); m1ApplyConfig(s.config); }
+  scSetActive(s.mode, s.name, s.project);
+  showToast(`"${s.name}" cargada`, 'success');
+}
+document.querySelectorAll('[data-scup]').forEach(b => b.addEventListener('click', () => {
+  const mode = +b.dataset.scup, a = scActive[mode]; if (!a) return;
+  scenes.save(a.name, mode, scGetCfg(mode), a.project);
+  scSetActive(mode, a.name, a.project);
+  showToast(`"${a.name}" actualizada`, 'success');
+}));
+document.querySelectorAll('[data-scx]').forEach(b => b.addEventListener('click', () => scSetActive(+b.dataset.scx, null)));
+let _scPaintT = 0;
+['click', 'input', 'change', 'pointerup'].forEach(ev => document.addEventListener(ev, () => {
+  if (!scActive[1] && !scActive[2]) return;
+  clearTimeout(_scPaintT); _scPaintT = setTimeout(scPaintActive, 60);
+}, true));
+
 // ---------- acciones de escena ----------
 function scSceneSheet(s){
   scCurrent = s;
@@ -4277,13 +4361,13 @@ function scSceneSheet(s){
 }
 $('actLoad')?.addEventListener('click', () => {
   const s = scCurrent; shClose('shSceneAct'); scClose();
-  if (s.mode === 2) { switchVer(2); m2ApplyConfig(s.config); } else { switchVer(1); m1ApplyConfig(s.config); }
-  showToast(`"${s.name}" cargada`, 'success');
+  scLoadScene(s);
 });
 $('actUpdate')?.addEventListener('click', () => {
   const s = scCurrent;
   const cfg = s.mode === 1 ? m1GetConfig() : m2GetConfig();
   scenes.save(s.name, s.mode, cfg, s.project);
+  scSetActive(s.mode, s.name, s.project);
   shClose('shSceneAct'); scRender(); showToast(`"${s.name}" actualizada`, 'success');
 });
 $('actRename')?.addEventListener('click', () => {
@@ -4291,7 +4375,10 @@ $('actRename')?.addEventListener('click', () => {
   scAsk('RENOMBRAR', s.name, s.name, 'GUARDAR', name => {
     if (!name) return 'Escribí un nombre.';
     if (name !== s.name && scenes.exists(name, s.mode, s.project)) return 'Ya hay una escena con ese nombre en este project.';
-    scenes.rename(s.name, s.mode, s.project, name); scRender();
+    const isAct = scIsActive(s);
+    scenes.rename(s.name, s.mode, s.project, name);
+    if (isAct) scActive[s.mode].name = name;
+    scPaintActive(); scRender();
   });
 });
 $('actDup')?.addEventListener('click', () => {
@@ -4307,7 +4394,10 @@ $('actMove')?.addEventListener('click', () => {
   const opts = scenes.projects().filter(p => p.id !== s.project).map(p => ({ label: p.name, id: p.id }));
   if (!opts.length) { showToast('No hay otro project', 'info'); return; }
   scPick('MOVER A', s.name, opts, o => {
+    const isAct = scIsActive(s);
     const got = scenes.move(s.name, s.mode, s.project, o.id);
+    if (isAct && got) { scActive[s.mode].name = got; scActive[s.mode].project = o.id; }
+    scPaintActive();
     scRender();
     showToast(got === s.name ? `Movida a ${o.label}` : `Movida como "${got}"`, 'success');
   });
@@ -4319,7 +4409,7 @@ $('actExport')?.addEventListener('click', () => {
 $('actDel')?.addEventListener('click', () => {
   const s = scCurrent; shClose('shSceneAct');
   scConfirm('BORRAR ESCENA', s.name, 'Se borra de este project y no se puede deshacer.', 'BORRAR', false, () => {
-    scenes.delete(s.name, s.mode, s.project); scRender(); showToast(`"${s.name}" borrada`, 'info');
+    scenes.delete(s.name, s.mode, s.project); scPaintActive(); scRender(); showToast(`"${s.name}" borrada`, 'info');
   });
 });
 
@@ -4357,7 +4447,8 @@ $('pactDel')?.addEventListener('click', () => {
   scConfirm('BORRAR PROJECT', cur,
     n ? `Tiene ${n} ${n === 1 ? 'escena' : 'escenas'}. Elegí qué pasa con ${n === 1 ? 'ella' : 'ellas'}.` : 'No tiene escenas.',
     'BORRAR', n > 0, keep => {
-      scenes.deleteProject(id, keep); scProject = SIN; scRender();
+      if (keep) [1, 2].forEach(m => { if (scActive[m]?.project === id) scActive[m].project = SIN; });
+      scenes.deleteProject(id, keep); scProject = SIN; scPaintActive(); scRender();
       showToast(`Project "${cur}" borrado`, 'info');
     });
 });
@@ -4510,7 +4601,7 @@ function m2ApplyConfig(c) {
   if ($('m2RestRow'))      $('m2RestRow').style.display = c.restEnabled ? '' : 'none';
   if ($('m2RestDur'))   { $('m2RestDur').value     = c.restDur??30; $('m2RestDurBox').value = c.restDur??30; }
   m2RestMode     = c.restMode     ?? (c.restClick ? 'pattern' : 'silent');
-  m2RampRestMode = c.rampRestMode ?? (c.restClick ? 'pattern' : 'silent');
+  m2RampRestMode = c.rampRestMode ?? ((c.rampRestClick ?? c.restClick) ? 'pattern' : 'silent');
   setPill('m2RestModePills','data-rmode',m2RestMode);
   setPill('m2RampRestModePills','data-rmode',m2RampRestMode);
 
@@ -4579,8 +4670,7 @@ function cfgRefresh(){
   $('cfgRecent').querySelectorAll('[data-rec]').forEach(b => b.addEventListener('click', () => {
     const s = rec[+b.dataset.rec];
     fsClose('cfgScreen');
-    if (s.mode === 2) { switchVer(2); m2ApplyConfig(s.config); } else { switchVer(1); m1ApplyConfig(s.config); }
-    showToast(`"${s.name}" cargada`, 'success');
+    scLoadScene(s);
   }));
 }
 $('cfgScenes')?.addEventListener('click', () => { fsClose('cfgScreen'); scOpen(); });
@@ -4691,11 +4781,51 @@ function calOpen(){
   fsOpen('calScreen');
 }
 $('calClose')?.addEventListener('click', () => {
-  calStop(); fsClose('calScreen');
+  calTestStop(); calStop(); fsClose('calScreen');
   if (_calFrom === 'cfgScreen'){ cfgRefresh(); fsOpen('cfgScreen'); } else btOpen();
 });
+// prueba en la misma pantalla: el recuadro se enciende con el retraso medido
+let _calTesting = false;
+function calTestStop(){
+  if (!_calTesting) return;
+  _calTesting = false;
+  metro.stop(); metro.onBeat = null;
+  $('calPad').classList.remove('test', 'flash');
+  $('calCount').textContent = '✓'; $('calHint').textContent = 'LISTO';
+  $('calTest').textContent = 'PROBAR';
+  $('calFoot').textContent = 'El valor se guarda al tocar USAR ESTE VALOR.';
+}
+function calNudge(d){
+  if (_calResult === null) return;
+  _calResult = Math.max(0, Math.min(500, _calResult + d));
+  $('calRes').textContent = _calResult;
+}
+function calCtl(on){ ['calMinus','calTest','calPlus','calApply'].forEach(id => { $(id).disabled = !on; }); }
+$('calMinus')?.addEventListener('click', () => calNudge(-5));
+$('calPlus')?.addEventListener('click', () => calNudge(5));
+$('calTest')?.addEventListener('click', () => {
+  if (_calTesting) { calTestStop(); return; }
+  if (_calResult === null) return;
+  audio.getCtx().resume();
+  _calTesting = true;
+  $('calPad').classList.add('test');
+  $('calCount').textContent = ''; $('calHint').textContent = 'MIRÁ Y ESCUCHÁ';
+  $('calTest').textContent = 'DETENER';
+  $('calFoot').textContent = 'Ajustá con − y + hasta que la luz coincida con el click.';
+  metro.onBeat = (t, beat) => {
+    if (audio._master) audio._master.gain.setValueAtTime(1, audio._ctx.currentTime);
+    audio.playClick(t, beat === 0 ? 'accent' : 'beat', TONE_PRESETS[m1TonePreset] || TONE_PRESETS[0]);
+    const wait = Math.max(0, (t - audio._ctx.currentTime) * 1000) + _calResult;
+    setTimeout(() => {
+      if (!_calTesting) return;
+      $('calPad').classList.add('flash');
+      setTimeout(() => $('calPad').classList.remove('flash'), 110);
+    }, wait);
+  };
+  metro.start({ bpm: 80, beatsPerBar: 4, subCount: 1 });
+});
 function calReset(){
-  calStop();
+  calTestStop(); calStop();
   _calTaps = []; _calBeats = []; _calResult = null; _calPhase = 'idle'; _calBeatIdx = 0;
   $('calDots').innerHTML = Array.from({length: CAL_TAPS}, () => '<i></i>').join('');
   $('calCount').textContent = CAL_TAPS;
@@ -4703,7 +4833,7 @@ function calReset(){
   $('calPad').classList.remove('live');
   $('calRes').textContent = '—';
   $('calFoot').textContent = 'Todavía no hay medición.';
-  $('calApply').disabled = true;
+  calCtl(false);
 }
 function calStop(){
   if (!_calRunning) return;
@@ -4712,9 +4842,11 @@ function calStop(){
 }
 $('calAgain')?.addEventListener('click', calReset);
 $('calPad')?.addEventListener('click', () => {
+  if (_calTesting) { calTestStop(); return; }   // no arranca otra medición por accidente
   if (!_calRunning){
     const ctx = audio.getCtx(); ctx.resume();
-    _calTaps = []; _calBeats = []; _calRunning = true;
+    _calTaps = []; _calBeats = []; _calRunning = true; _calResult = null; calCtl(false);
+    $('calRes').textContent = '—'; $('calFoot').textContent = 'Midiendo.';
     _calPhase = 'count'; _calBeatIdx = 0;
     $('calPad').classList.add('live');
     $('calHint').textContent = 'ESCUCHÁ EL COMPÁS';
@@ -4774,10 +4906,11 @@ function calFinish(){
     ? `Tus toques variaron ${spread} ms, bastante. Vale repetir la medición. `
     : `Mediana de ${useful.length} toques, con ${spread} ms entre el más rápido y el más lento. `)
     + (_calRaw < 0 ? 'Tocaste antes del click, así que el retraso queda en cero.' : '');
-  $('calApply').disabled = false;
+  calCtl(true);
 }
 $('calApply')?.addEventListener('click', () => {
   if (_calResult === null) return;
+  calTestStop();
   btSetDelay(_calResult);
   fsClose('calScreen');
   if (_calFrom === 'cfgScreen'){ cfgRefresh(); fsOpen('cfgScreen'); } else btOpen();
@@ -5351,6 +5484,7 @@ $('calApply')?.addEventListener('click', () => {
       $$('shIncFoot').textContent = `${b.length} steps: ${b[0]} → ${b[b.length-1]}`;
     }
     $$('m1StartTotal').textContent = mmss(total);
+    if(!fixed) $$('m1StripInfo').innerHTML += `<b>TOTAL ${mmss(total)}</b>`;
     $$('shRestFoot').textContent = restOn ? 'Con el click apagado el metrónomo se detiene durante el rest.' : 'Sin rest, los '+(fixed?'rounds':'steps')+' van seguidos.';
   };
 
@@ -5370,7 +5504,19 @@ $('calApply')?.addEventListener('click', () => {
 
   // wrap scene apply so the new chrome follows
   const _apply = m1ApplyConfig;
-  m1ApplyConfig = function(c){ _apply(c); h9SetMode(m1SpeedMode); };
+  // la duración del rest vive en MIN + SEG: hay que escribirla ahí o vuelve a 30 s
+  function setRest(minId, secId, s){ $$(minId).value=Math.floor(s/60); $$(secId).value=s%60; }
+  m1ApplyConfig = function(c){
+    _apply(c);
+    setRest('m1RestMinsI','m1RestSecsI',c.restDur??30); setRest('m1RRestMinsI','m1RRestSecsI',c.rampRestDur??30);
+    h9SetMode(m1SpeedMode);
+  };
+  const _apply2 = m2ApplyConfig;
+  m2ApplyConfig = function(c){
+    _apply2(c);
+    setRest('m2RestMinsI','m2RestSecsI',c.restDur??30); setRest('m2RRestMinsI','m2RRestSecsI',c.rampRestDur??30);
+    h9SetMode2(m2SpeedMode);
+  };
 
 
 
@@ -5431,6 +5577,7 @@ $('calApply')?.addEventListener('click', () => {
     let html='';
     for(let i=0;i<n;i++) html += `<div class="pc ${i%sub===0?'b':'s'}${i===0?' b1':''}" data-p="${i}"></div>`;
     el.innerHTML=html;
+    el.classList.toggle('many', n>8 && n<=16); el.classList.toggle('max', n>16);
     el.dataset.sub=sub; el.dataset.beats=beats;
     markAccent();
   }
@@ -5920,6 +6067,7 @@ $('calApply')?.addEventListener('click', () => {
     }
     cells.innerHTML=html;
     $$('m2StartTotal').textContent=mmss(total);
+    if(!fixed) $$('m2StripInfo').innerHTML += `<b>TOTAL ${mmss(total)}</b>`;
     $$('shM2RestFoot').textContent = restOn ? '' : 'Sin rest, los '+(fixed?'rounds':'steps')+' van seguidos.';
     const _mf = $$(fixed?'m2RestModeFoot':'m2RampRestModeFoot'); if(_mf) _mf.textContent = RMODE_FOOT[rmode];
     if(window.markPresets) markPresets();
@@ -5933,7 +6081,8 @@ $('calApply')?.addEventListener('click', () => {
   // init
   $$('m1FixedBpm').value = 120; $$('m1FixedBpmBox').value = 120; m1FixedBpm = 120;
   $$('m2FixedBpm').value = m2Bpm; $$('m2FixedBpmBox').value = m2Bpm;
-  $$('m1Rounds').value = 3; $$('m1RoundsBox').value = 3;
+  $$('m1Rounds').value = 10; $$('m1RoundsBox').value = 10;
+  $$('m2Rounds').value = 10; $$('m2RoundsBox').value = 10;
   $$('stepSize').value = 10; $$('stepSizeBox').value = 10;
   $$('cfgOpenBtn').addEventListener('click', ()=>window.cfgOpen && cfgOpen());
   // count-in como toggle directo
