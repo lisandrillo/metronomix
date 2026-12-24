@@ -45,7 +45,7 @@ body.sx-dark .app { padding-bottom: 0; }
 /* iOS 26 difumina el borde de arriba de las apps instaladas, salvo que haya ahí un
    elemento fijo, sólido, de ancho completo y de más de 10 px de alto */
 .topcap { position:fixed; top:0; left:0; right:0; height:calc(env(safe-area-inset-top) + 12px); background-color:#D9D9D5; z-index:75; pointer-events:none; }
-body.sx-dark .topcap { background-color:#050506; }
+body.sx-dark .topcap { background-color:#0A0A0B; }
 
 #m1, #m2 { flex:1; min-width:0; display:flex; flex-direction:column; }
 /* Version toggle */
@@ -250,99 +250,123 @@ body.m2-focus #m2Setup .gridcard{box-shadow:0 10px 40px rgba(0,0,0,.35);}
   .m2-cell.active.playing { background: var(--coral, #f97316); border-color: var(--coral, #f97316); }
 
 
-.sxsession .sxchipphase{font:500 10px 'Geist Mono',monospace;letter-spacing:.14em;padding:5px 10px;border-radius:6px;background:#2A1E3A;color:#B88CFF;margin-left:8px;}
-.sxsession.sx-paused .sxmain,.sxsession.sx-paused .sxtop,.sxsession.sx-paused .sxline{opacity:.3;transition:opacity .2s;}
-.sxsession .sxpausetag{position:absolute;left:0;right:0;bottom:96px;text-align:center;font:500 12px 'Geist Mono',monospace;letter-spacing:.3em;color:#8A8A84;display:none;}
-.sxsession.sx-paused .sxpausetag{display:block;}
-.sxsession{position:relative;}
-.sxover{position:fixed;inset:0;z-index:120;background:rgba(5,5,6,.82);display:none;align-items:center;justify-content:center;padding:24px;}
-.sxover.open{display:flex;}
-.sxbox{width:100%;max-width:400px;background:#121214;border-radius:16px;padding:20px;color:#F1EFEA;font-family:'Geist',-apple-system,sans-serif;}
-.sxbox h4{font:500 13px 'Geist Mono',monospace;letter-spacing:.16em;margin:0 0 8px;}
-.sxbox p{font-size:14px;color:#B9B6AE;margin:0 0 16px;}
-.sxbox .r{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.sxbox button{height:52px;border:0;border-radius:10px;cursor:pointer;font:500 13px 'Geist Mono',monospace;letter-spacing:.14em;}
-.sxbox .no{background:#1C1C20;color:#F1EFEA;}
-.sxbox .yes{background:#C62828;color:#fff;}
-.sxbox .ok{background:#FF5A00;color:#1A1A1A;grid-column:span 2;}
-.sxend{text-align:center;}
-.sxend .big{font:600 24px 'Geist',sans-serif;margin:6px 0 4px;}
-/* ===== H9a — sesión (KO II) ===== */
-.sxsession{background:#050506;color:#F1EFEA;margin:0 -16px;padding:0 16px calc(16px + env(safe-area-inset-bottom));flex:1;font-family:'Geist',-apple-system,sans-serif;display:flex;flex-direction:column;}
-.sxsession .sxtop{display:flex;align-items:center;justify-content:space-between;padding:16px 0 12px;}
-.sxsession .sxchip{font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.16em;color:#8A8A84;}
-.sxsession .sxstate{font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.16em;padding:5px 10px;border-radius:6px;background:#121214;color:#F1EFEA;}
-.sxsession .sxline{height:1px;background:#2A2A2E;}
-.sxsession .sxpanel{background:#121214;border-radius:12px;padding:12px;margin-top:10px;}
-.sxsession .sxlab{font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.16em;color:#8A8A84;margin-bottom:6px;display:flex;justify-content:space-between;}
-.sxsession .segwrap{display:flex;gap:4px;align-items:flex-end;}
-.sxsession .segwrap svg{display:block;}
-
-.sxsession .pulse{display:flex;gap:7px;align-items:flex-end;height:64px;margin:14px 0 2px;}
-.sxsession .pulse.many{gap:4px;}
-.sxsession .pulse.max{gap:3px;}
-.sxsession .pulse .pc{flex:1 1 0;min-width:0;border-radius:5px;background:#1C1C20;transition:background .04s;}
-.sxsession .pulse .pc.b{height:64px;}
-.sxsession .pulse .pc.s{height:30px;}
-.sxsession .pulse.max .pc{border-radius:3px;}
-.sxsession .pulse .pc.on{background:#F1EFEA;}
-.sxsession .pulse .pc.b1.on{background:#FF5A00;}
-.sxsession .pulse .pc.acc{box-shadow:inset 0 0 0 2px #B88CFF;}
-.sxsession .pulse .pc.acc.on{background:#B88CFF;}
-.sxsession .beats{display:flex;gap:8px;justify-content:center;margin:14px 0 2px;}
-.sxsession .bdot{width:16px;height:16px;border-radius:50%;background:#2A2A2E;transition:background .05s;}
-.sxsession .bdot.on{background:#F1EFEA;}
-.sxsession .bdot.accent{width:20px;height:20px;}
-.sxsession .bdot.accent.on{background:#FF5A00;}
-.sxsession .sxgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px;}
-.sxsession .sxbar{height:6px;border-radius:3px;background:#1C1C20;margin-top:12px;overflow:hidden;}
-.sxsession .sxbar i{display:block;height:100%;background:#FF5A00;width:0%;transition:width .4s linear;}
-.sxsession .sxctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:16px;}
-.sxsession .sxctl button{height:64px;border:0;border-radius:10px;cursor:pointer;font:500 13px 'Geist Mono',monospace;letter-spacing:.18em;display:flex;align-items:center;justify-content:center;gap:8px;}
-.sxsession .sxpause{background:#1C1C20;color:#F1EFEA;}
-.sxsession .sxstopb{background:#C62828;color:#fff;}
-.sxsession .sxsteps{margin-top:10px;background:#121214;border-radius:12px;padding:0 12px 6px;max-height:150px;overflow-y:auto;-webkit-overflow-scrolling:touch;}
-.sxsession .sxmain.has-list .sxsteps{flex:1 1 0;min-height:90px;max-height:none;}
-.sxsession .sxsteps::-webkit-scrollbar{width:0;}
-.sxsession .sthd{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;background:#121214;padding:12px 0 8px;border-bottom:1px solid #2A2A2E;font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.16em;color:#8A8A84;}
-.sxsession .step-item{display:flex;align-items:baseline;gap:10px;font:500 15px 'Geist Mono',monospace;color:#6E6E68;padding:11px 2px;border-bottom:1px solid #1C1C20;}
-.sxsession .step-item i{font-style:normal;font-size:11px;color:#45454A;min-width:22px;}
-.sxsession .step-item b{font-weight:500;flex:1;}
-.sxsession .step-item u{text-decoration:none;font-size:12px;color:#45454A;}
-.sxsession .step-item.done{color:#45454A;}
-.sxsession .step-item.done b{text-decoration:line-through;text-decoration-color:#2A2A2E;}
-.sxsession .step-item:last-child{border-bottom:0;}
-.sxsession .step-item.active{color:#FF5A00;font-size:19px;padding:13px 2px;}
-.sxsession .step-item.active i,.sxsession .step-item.active u{color:#FF5A00;opacity:.75;}
-.sxsession .sxcountin{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;}
-.sxsession .cilab{font:500 11px 'Geist Mono',monospace;letter-spacing:.2em;color:#8A8A84;margin-bottom:14px;}
-.sxsession .sxmain{display:flex;flex-direction:column;flex:1;gap:10px;padding-top:14px;}
-.sxsession .sxmain>*{margin:0;}
-/* panel del tempo: en Fixed crece hasta llenar la pantalla y el número con él */
-.sxsession .sxhero{flex:1 0 auto;display:flex;flex-direction:column;gap:20px;padding:16px;}
-.sxsession .sxhero .sxlab{margin:0;}
-.sxsession .sxhero .segwrap{flex:1 0 auto;min-height:118px;height:0;align-items:center;justify-content:center;}
-.sxsession .sxhero .pulse{flex:none;margin:0;height:96px;}
-.sxsession .sxhero .pc.b{height:96px;}
-.sxsession .sxhero .pc.s{height:44px;}
-#m2SessionMain .sxhero{gap:10px;}
-#m2SessionMain .sxhero .segwrap{min-height:86px;}
-.sxsession .has-list .sxhero{flex:none;}
-.sxsession .has-list .sxhero .segwrap{flex:none;justify-content:flex-start;}
-.sxsession .has-list .sxhero .pulse,.sxsession .has-list .sxhero .pc.b{height:64px;}
-.sxsession .has-list .sxhero .pc.s{height:30px;}
-/* M2 en Speed Change es la pantalla con más cosas: todo un punto más compacto */
-#m2SessionMain.has-list{gap:8px;padding-top:10px;}
-#m2SessionMain.has-list .sxhero{padding:12px;gap:6px;}
-#m2SessionMain.has-list .sxhero .segwrap{min-height:56px;}
-#m2SessionMain.has-list .sxsteps{min-height:80px;}
-#m2SessionMain.has-list ~ .sxctl{padding-top:10px;}
-#m2SessionMain.has-list ~ .sxctl button{height:56px;}
-
-.sxsession .sxgwrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;}
-.sxsession .sxgwrap::-webkit-scrollbar{height:0;}
-.sxsession #sessionBeatGrid{padding-bottom:2px;}
-body.sx-dark{background:#050506;}
+.sxsession{position:relative;background:#0A0A0B;color:#C4C4CB;margin:0 -16px;flex:1;font:500 12px/1 'Geist',-apple-system,sans-serif;display:flex;flex-direction:column;overflow:hidden;}
+.sxsession button{font:inherit;color:inherit;border:0;border-radius:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;}
+.sxsession svg{display:block;overflow:visible;}
+.sxsession .gl{filter:drop-shadow(0 0 3px rgba(255,255,255,.22));}
+.sxsession .lab{color:#85858C;letter-spacing:.05em;white-space:nowrap;}
+.sxsession .d{display:flex;gap:4px;align-items:center;}
+.sxsession .rw{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.sxsession .sxin{flex:1;min-height:0;display:flex;flex-direction:column;padding:16px 16px 18px;transition:opacity .15s;}
+.sxsession .sxt{display:flex;justify-content:space-between;align-items:center;gap:12px;flex:none;}
+.sxsession .sxchip{font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.sxsession .sxchip i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF7030;margin-left:8px;}
+.sxsession .sxmain{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding-top:18px;}
+.sxsession .sxhero,.sxsession .sxword{flex:1 1 170px;max-height:290px;min-height:150px;min-width:0;}
+.sxsession[data-sx="2"] .sxhero,.sxsession[data-sx="2"] .sxword{flex:1 1 92px;min-height:84px;max-height:132px;}
+.sxsession .sxhero{display:flex;gap:16px;}
+.sxsession[data-sx="2"] .sxhero{justify-content:space-between;align-items:flex-end;gap:10px;}
+.sxsession .sxnum{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:14px;}
+.sxsession .sxword{display:none;flex-direction:column;justify-content:center;gap:16px;}
+.sxsession .say2{font-size:15px;color:#A6A6AE;line-height:1.5;}
+/* beats de M1 en vertical */
+.sxsession .vb{display:grid;gap:5px;flex:none;}
+.sxsession .vb>div{display:grid;grid-template-columns:14px 1fr;gap:7px;align-items:center;min-height:0;}
+.sxsession .vb b{font-weight:500;font-size:14px;color:#4A4A51;}
+.sxsession .vb b.on{color:#C4C4CB;}
+.sxsession .vr{display:grid;}
+.sxsession .sq{background:#1C1C20;flex:none;}
+.sxsession .sq.h{background:#2B2B31;}
+/* controles de M1 */
+.sxsession .ct{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 -4px;padding:14px 0;border-top:1px solid #1E1E22;border-bottom:1px solid #1E1E22;}
+.sxsession .ct button{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0;padding:4px 0;}
+.sxsession .ct svg{max-width:100%;}
+.sxsession .ct b{font-weight:500;font-size:14px;}
+.sxsession .ct b.off{color:#85858C;}
+.sxsession .ct .w{animation:sxbl .5s steps(2,jump-none) infinite;}
+@keyframes sxbl{from{opacity:1}to{opacity:.2}}
+/* tiempo, round o step, y avance */
+.sxsession .sxinf{flex:none;}
+.sxsession .inf{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:12px;}
+.sxsession .inf .d{margin-top:10px;}
+.sxsession .inf+.rw{margin-top:16px;font-size:13px;}
+.sxsession .seg{display:flex;gap:3px;margin-top:10px;}
+.sxsession .seg i{flex:1;height:10px;background:#1C1C20;position:relative;}
+.sxsession .seg em{position:absolute;inset:0 auto 0 0;background:#F2C94C;}
+.sxsession .sxld{display:flex;align-items:flex-end;height:58px;margin-top:12px;}
+.sxsession .sxld div{flex:1;min-width:0;background:#1C1C20;}
+.sxsession .sxld+.rw{margin-top:9px;font-size:13px;}
+/* grid de M2 */
+.sxsession .mg{flex:none;display:grid;grid-template-columns:50px minmax(0,1fr);gap:6px;}
+.sxsession .mg .nm b{display:block;height:33px;padding-top:15px;font-weight:500;font-size:14px;}
+.sxsession .mg .nm span{display:flex;align-items:center;height:var(--c);margin-bottom:4px;font-size:13px;}
+.sxsession .win{position:relative;overflow:hidden;height:calc(33px + 6*(var(--c) + 4px));}
+.sxsession .rwg{position:absolute;left:0;top:0;height:100%;will-change:transform;}
+.sxsession .rwg>*{position:absolute;}
+.sxsession .rwg .c{width:var(--c);height:var(--c);background:#1C1C20;}
+.sxsession .rwg .c.e{background:#26262B;}
+.sxsession .rwg .c.hit{filter:brightness(1.35);box-shadow:0 0 9px var(--k);}
+.sxsession .rwg .l{width:var(--c);top:17px;text-align:center;font-size:11px;color:#6A6A72;}
+.sxsession .rwg .l.b{font-size:14px;top:15px;color:#B9B9C0;}
+.sxsession .rwg .l.on{color:#FF7030;}
+.sxsession .rwg .ln{top:17px;width:1px;bottom:4px;background:#3A3A40;}
+.sxsession .hd{position:absolute;top:30px;left:0;width:calc(var(--c) + 4px);bottom:0;border:2px solid #FF7030;background:rgba(255,112,48,.12);will-change:transform;}
+.sxsession .sw{display:flex;}
+.sxsession .sw button{padding:12px 14px;color:#85858C;font-size:13px;background:#1F1F24;}
+.sxsession .sw button.on{background:var(--k);color:#0A0A0B;}
+/* count-in */
+.sxsession .sxcin{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;}
+.sxsession .cid{display:flex;gap:8px;}
+.sxsession .cid i{width:26px;height:26px;background:#1C1C20;}
+/* botones */
+.sxsession .bt{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:1px solid #26262B;}
+.sxsession .bt button{height:calc(66px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px;letter-spacing:.1em;}
+.sxsession .bt button+button{border-left:1px solid #26262B;}
+.sxsession .bt button:active{background:#17171A;}
+/* popups */
+.sxsession .sxbd{position:absolute;inset:0;display:none;}
+.sxsession .pop{position:absolute;left:0;right:0;bottom:0;display:none;background:#141417;border-top:3px solid var(--k);padding:16px 16px calc(18px + env(safe-area-inset-bottom));}
+.sxsession.is-pop .sxbd,.sxsession.is-pop .pop{display:block;}
+.sxsession.is-pop .sxin,.sxsession.is-pop .bt{opacity:.16;}
+.sxsession .pop h3{margin:0;font-weight:500;font-size:17px;line-height:1.2;}
+.sxsession .say{font-size:15px;line-height:1.4;}
+.sxsession .fam{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;}
+.sxsession .fam button{padding:12px 0;background:#1F1F24;color:#85858C;font-size:14px;}
+.sxsession .fam button.on{background:#4A1B32;color:#FF8FBC;}
+.sxsession .sl{display:grid;margin-top:2px;}
+.sxsession .sl button,.sxsession .sl span{display:flex;flex-direction:column;align-items:center;gap:9px;padding:0 0 8px;font-size:15px;color:#85858C;}
+.sxsession .sl i{width:36px;height:36px;background:#2B2B31;}
+.sxsession .sl .z i{background:#A6A6AE;}
+.sxsession .sl .on i{background:#F2478F;box-shadow:0 0 9px #F2478F66;}
+.sxsession .sl .on,.sxsession .sl .z{color:#C4C4CB;}
+.sxsession .alt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.sxsession .alt button{background:#1F1F24;padding:13px 12px;text-align:left;}
+.sxsession .alt b{float:right;font-weight:500;font-size:15px;}
+.sxsession .alt .q{display:flex;gap:4px;margin-top:11px;height:12px;}
+.sxsession .alt i{width:12px;height:12px;flex:0 1 12px;}
+.sxsession .bars{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:16px;}
+.sxsession .bars.az{opacity:.35;}
+.sxsession .bars .r{display:flex;gap:4px;height:84px;margin-top:9px;}
+.sxsession .bars .r button{flex:1;background:#232328;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:14px;color:#85858C;}
+.sxsession .bars .r button.on{color:#0A0A0B;}
+.sxsession .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px;}
+.sxsession .two button{height:54px;font-size:14px;letter-spacing:.06em;background:#232328;}
+.sxsession .two .go{background:#FF3D30;color:#0A0A0B;}
+/* rest y pausa: la palabra toma el lugar del tempo */
+.sxsession.is-rest .sxhero,.sxsession.is-pause .sxhero{display:none;}
+.sxsession.is-rest .sxword,.sxsession.is-pause .sxword{display:flex;}
+.sxsession.is-rest:not(.is-play) .ct,.sxsession.is-rest:not(.is-play) .mg,.sxsession.is-pause .ct,.sxsession.is-pause .mg,.sxsession.is-pause .sxinf,.sxsession.is-pause .sxt{opacity:.16;pointer-events:none;}
+.sxsession.is-pause .sxcin{display:none!important;}
+.sxsession.is-pause .sxmain{display:flex!important;}
+.sxsession.is-pause .sxword .d{animation:sxpu 1.8s ease-in-out infinite;}
+@keyframes sxpu{50%{opacity:.35}}
+/* final */
+.sxsession .sxfin{position:absolute;inset:0;display:none;flex-direction:column;background:#0A0A0B;}
+.sxsession.is-fin .sxfin{display:flex;}
+.sxsession .sxfin .sxld{height:84px;}
+@media(max-width:359px){.sxsession .pop h3{font-size:15px}.sxsession .sw button{padding:12px 10px}}
+@media(prefers-reduced-motion:reduce){.sxsession.is-pause .sxword .d,.sxsession .ct .w{animation:none}}
+body.sx-dark{background:#0A0A0B;}
 body.sx-dark .toast{background:#121214!important;color:#F1EFEA!important;border-color:#2A2A2E!important;}
 /* ===== H9a — M1 ===== */
 :root{--h9bg:#D9D9D5;--h9tl:#EDEDEA;--h9card:#F6F6F3;--h9ink:#1A1A1A;--h9mu:#55554F;--h9or:#FF5A00;--h9line:#C9C9C3;}
@@ -356,10 +380,13 @@ body.sx-dark .toast{background:#121214!important;color:#F1EFEA!important;border-
 .scact .k{font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.14em;color:var(--h9mu);}
 .scact b{flex:1;min-width:0;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .scact button{height:28px;border:0;border-radius:7px;cursor:pointer;flex:none;font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.1em;color:var(--h9mu);background:none;}
-.scact .up{padding:0 10px;background:var(--h9or);color:#1A1A1A;}
+.scact .chg{flex:none;width:8px;height:8px;border-radius:50%;background:var(--h9or);}
+.scact b{flex:0 1 auto;}
+.scact .x{margin-left:auto;}
+.sv-opts{display:flex;flex-direction:column;gap:8px;}
+.sv-opts .sv-new{background:var(--h9ink);color:#F1EFEA;}
+.sv-opts button{height:48px;border:0;border-radius:8px;cursor:pointer;font:500 12px 'Geist Mono',ui-monospace,monospace;letter-spacing:.08em;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 14px;}
 .scact .x{width:32px;font-size:13px;letter-spacing:0;}
-.sxsession .sxchip.sc{color:#F1EFEA;letter-spacing:.06em;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
-.sxsession .sxchip.sc i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF5A00;margin-left:8px;}
 .h9-gear{width:40px;height:40px;border-radius:10px;background:var(--h9tl);border:0;color:var(--h9ink);font-size:16px;cursor:pointer;}
 .h9-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}
 .h9-mode{border:0;cursor:pointer;text-align:left;height:54px;border-radius:10px;background:var(--h9tl);color:var(--h9ink);padding:9px 12px;display:flex;flex-direction:column;justify-content:space-between;font-family:inherit;}
@@ -489,7 +516,6 @@ body.sx-dark .toast{background:#121214!important;color:#F1EFEA!important;border-
 .h9 .grid-scroll-area{overflow:visible;}
 .gscroll::-webkit-scrollbar{height:5px}
 .gscroll::-webkit-scrollbar-thumb{background:#B6B6B0;border-radius:3px}
-#sessionBeatGrid .gscroll::-webkit-scrollbar-thumb{background:#3A3A40}
 .h9-tools{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px;}
   .h9-tools button{min-height:44px;height:auto;white-space:normal;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center;border:0;border-radius:8px;background:var(--h9tl);color:var(--h9ink);font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:.04em;cursor:pointer;padding:4px 3px;}
 .h9-tools button:disabled{opacity:.35;}
@@ -688,7 +714,7 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
   </div>
   <div id="m1">
     <div id="m1Setup" class="h9">
-      <div class="h9-top"><div class="h9-mod">M1 / METRONOME</div><div class="scact" id="scAct1" style="display:none"><span class="k">ESCENA</span><b></b><button type="button" class="up" data-scup="1" style="display:none">ACTUALIZAR</button><button type="button" class="x" data-scx="1" aria-label="Dejar la escena">✕</button></div></div>
+      <div class="h9-top"><div class="h9-mod">M1 / METRONOME</div><div class="scact" id="scAct1" style="display:none"><span class="k">ESCENA</span><b></b><i class="chg" title="Cambios sin guardar" style="display:none"></i><button type="button" class="x" data-scx="1" aria-label="Dejar la escena">✕</button></div></div>
       <div class="h9-modes" id="m1ModeRow">
         <button class="h9-mode on mode-btn active" data-mode="fixed"><span>FIXED<i class="h9-dot" id="m1DotF"></i></span><b id="m1ModeFixedVal">120 BPM</b></button>
         <button class="h9-mode mode-btn" data-mode="ramp"><span>SPEED CHANGE<i class="h9-dot" id="m1DotR" style="display:none"></i></span><b id="m1ModeRampVal">80 → 135</b></button>
@@ -766,7 +792,7 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
     <div class="h9-sheet" id="shDur">
       <div class="h9-grip"></div>
       <div class="h9-shead"><div class="h9-stitle">DURACIÓN DEL ROUND</div><button class="h9-done">LISTO</button></div>
-      <div class="h9-pset tm" data-tset="dur"><button type="button" data-s="30">0:30</button><button type="button" data-s="60">1:00</button><button type="button" data-s="120">2:00</button><button type="button" data-s="180">3:00</button><button type="button" data-s="300">5:00</button><button type="button" data-s="600">10:00</button></div><div class="whlab"><span>MIN</span><span>SEG</span></div><div class="wh" data-wgrp="dur" data-maxmin="60"><div class="whband"></div><div class="whcol" data-part="min"></div><div class="whcol" data-part="sec"></div></div><input type="number" id="m1DurMins" value="5" min="0" max="60" style="display:none"><input type="number" id="m1DurSecs" value="0" min="0" max="59" style="display:none">
+      <div class="h9-pset tm" data-tset="dur"><button type="button" data-s="30">0:30</button><button type="button" data-s="60">1:00</button><button type="button" data-s="90">1:30</button><button type="button" data-s="120">2:00</button><button type="button" data-s="180">3:00</button><button type="button" data-s="300">5:00</button></div><div class="whlab"><span>MIN</span><span>SEG</span></div><div class="wh" data-wgrp="dur" data-maxmin="60"><div class="whband"></div><div class="whcol" data-part="min"></div><div class="whcol" data-part="sec"></div></div><input type="number" id="m1DurMins" value="5" min="0" max="60" style="display:none"><input type="number" id="m1DurSecs" value="0" min="0" max="59" style="display:none">
       <div class="h9-foot" id="shDurFoot"></div>
     </div>
 
@@ -876,65 +902,35 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
         </div>
         <input type="range" id="m1PlayBars" min="1" max="8" value="3" step="1" style="display:none">
         <input type="range" id="m1SilentBars" min="1" max="8" value="1" step="1" style="display:none">
-        <div class="h9-sw"><span class="t">Aleatorio<em>los silencios se distribuyen al azar</em></span><label class="switch"><input type="checkbox" id="m1SilentRandom"><div class="switch-track"></div><div class="switch-thumb"></div></label></div>
+        <div class="h9-sw"><span class="t">Aleatorio<em>calla cerca de 1 de cada 4 compases</em></span><label class="switch"><input type="checkbox" id="m1SilentRandom"><div class="switch-track"></div><div class="switch-thumb"></div></label></div>
         <div class="h9-foot" id="shSilentFoot"></div>
       </div>
     </div>
 
 
     <!-- Session M1 -->
-    <div id="m1Session" class="sxsession" style="display:none;">
-      <div class="sxtop"><div style="display:flex;align-items:center;min-width:0;flex:1;margin-right:10px"><div class="sxchip" id="sxSc1">M1 / METRONOME</div><div class="sxchipphase" id="sxPhase" style="display:none">ANCLA</div></div><div class="sxstate" id="sxState">FIXED</div></div>
-      <div class="sxline"></div>
-
-      <div id="countInDisplay" class="sxcountin" style="display:none;">
-        <div class="cilab">COUNT IN</div>
-        <div class="segwrap" id="segCount"></div>
-        <div id="countInBeat" style="display:none"></div>
-      </div>
-
-      <div id="m1SessionMain" class="sxmain">
-        <div class="sxpanel sxhero">
-          <div class="sxlab"><span id="sxBpmLab">BPM</span><span id="sxMeter">4/4 · 8th</span></div>
-          <div class="segwrap" id="segBpm"></div>
-          <div class="pulse" id="beatDots"></div>
-        </div>
-
-        <div class="sxgrid">
-          <div class="sxpanel" style="margin-top:0">
-            <div class="sxlab"><span>STEP</span></div>
-            <div class="segwrap" id="segTime"></div>
-          </div>
-          <div class="sxpanel" style="margin-top:0">
-            <div class="sxlab"><span>ROUND</span></div>
-            <div class="segwrap" id="segRound"></div>
-          </div>
-        </div>
-
-        <div class="sxpanel">
-          <div class="sxlab"><span>TOTAL</span><span id="sxTotalTxt">—</span></div>
-          <div class="sxbar"><i id="sxBar"></i></div>
-        </div>
-
-        <div class="sxsteps" id="m1ProgressCard"><div class="sthd"><span>TEMPOS</span><span id="m1StepsCount"></span></div><div id="m1StepsList"></div></div>
-
-        <div style="display:none">
-          <div id="m1LiveBpm">80</div><div id="m1LiveTime">—</div><div id="m1TotalTime"></div>
-          <div id="barInfo"></div><div id="roundInd"></div><div id="phaseInd"></div>
+    <div id="m1Session" class="sxsession" data-sx="1" style="display:none;">
+      <div class="sxin">
+        <div class="sxt"><span class="sxchip" id="sxSc1">Metronome</span><span class="lab" id="sxMeter1"></span></div>
+        <div id="countInDisplay" class="sxcin" style="display:none;"><span class="lab">COUNT IN</span><div class="d" id="segCount1"></div><div class="cid" id="ciDots1"></div><div id="countInBeat" style="display:none"></div></div>
+        <div id="m1SessionMain" class="sxmain">
+          <div class="sxhero" id="sxHero1"></div>
+          <div class="sxword" id="sxWord1"></div>
+          <div class="ct" id="sxCtl1"></div>
+          <div class="sxinf" id="sxInf1"></div>
+          <div style="display:none"><div id="m1LiveBpm"></div><div id="m1LiveTime"></div><div id="m1TotalTime"></div></div>
         </div>
       </div>
-
-      <div class="sxpausetag">EN PAUSA</div>
-      <div class="sxctl">
-        <button id="m1PauseBtn" class="sxpause">PAUSE</button>
-        <button id="m1StopBtn" class="sxstopb">STOP</button>
-      </div>
+      <div class="bt"><button type="button" id="m1PauseBtn">PAUSE</button><button type="button" id="m1StopBtn">STOP</button></div>
+      <div class="sxbd"></div>
+      <div class="pop" id="sxPop1" role="dialog"></div>
+      <div class="sxfin" id="sxFin1"></div>
     </div>
   </div>
 
     <div class="h9-sheet" id="shM2Dur">
       <div class="h9-grip"></div><div class="h9-shead"><div class="h9-stitle">DURACIÓN DEL ROUND</div><button class="h9-done">LISTO</button></div>
-      <div class="h9-pset tm" data-tset="m2d"><button type="button" data-s="30">0:30</button><button type="button" data-s="60">1:00</button><button type="button" data-s="120">2:00</button><button type="button" data-s="180">3:00</button><button type="button" data-s="300">5:00</button><button type="button" data-s="600">10:00</button></div>
+      <div class="h9-pset tm" data-tset="m2d"><button type="button" data-s="30">0:30</button><button type="button" data-s="60">1:00</button><button type="button" data-s="90">1:30</button><button type="button" data-s="120">2:00</button><button type="button" data-s="180">3:00</button><button type="button" data-s="300">5:00</button></div>
       <div class="whlab"><span>MIN</span><span>SEG</span></div>
       <div class="wh" data-wgrp="m2d" data-maxmin="60"><div class="whband"></div><div class="whcol" data-part="min"></div><div class="whcol" data-part="sec"></div></div>
       <input type="number" id="m2DurMins" value="5" min="0" max="60" style="display:none"><input type="number" id="m2DurSecs" value="0" min="0" max="59" style="display:none">
@@ -1023,21 +1019,11 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
     </div>
   </div>
 
-  <div class="sxover" id="sxStopConfirm"><div class="sxbox">
-    <h4>DETENER SESIÓN</h4><p>Se pierde el progreso de esta sesión.</p>
-    <div class="r"><button class="no" id="sxStopNo">CANCELAR</button><button class="yes" id="sxStopYes">DETENER</button></div>
-  </div></div>
-
-  <div class="sxover" id="sxEnd"><div class="sxbox sxend">
-    <h4>SESIÓN COMPLETA</h4><div class="big" id="sxEndTotal">—</div><p id="sxEndSub"></p>
-    <div class="r"><button class="ok" id="sxEndOk">LISTO</button></div>
-  </div></div>
-
   <!-- ===== METRONOMIX 2 ===== -->
   <div id="m2" style="display:none;">
     <!-- Setup M2 -->
     <div id="m2Setup" class="h9">
-      <div class="h9-top"><div class="h9-mod">M2 / THE GRID</div><div class="scact" id="scAct2" style="display:none"><span class="k">ESCENA</span><b></b><button type="button" class="up" data-scup="2" style="display:none">ACTUALIZAR</button><button type="button" class="x" data-scx="2" aria-label="Dejar la escena">✕</button></div></div>
+      <div class="h9-top"><div class="h9-mod">M2 / THE GRID</div><div class="scact" id="scAct2" style="display:none"><span class="k">ESCENA</span><b></b><i class="chg" title="Cambios sin guardar" style="display:none"></i><button type="button" class="x" data-scx="2" aria-label="Dejar la escena">✕</button></div></div>
       <div class="h9-modes" id="m2ModeRow">
         <button class="h9-mode on mode-btn active" data-mode="fixed"><span>FIXED<i class="h9-dot" id="m2DotF"></i></span><b id="m2ModeFixedVal">96 BPM</b></button>
         <button class="h9-mode mode-btn" data-mode="ramp"><span>SPEED CHANGE<i class="h9-dot" id="m2DotR" style="display:none"></i></span><b id="m2ModeRampVal">80 → 135</b></button>
@@ -1145,58 +1131,22 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
     </div>
 
     <!-- Session M2 -->
-    <div id="m2Session" class="sxsession" style="display:none;">
-      <div class="sxtop"><div style="display:flex;align-items:center;min-width:0;flex:1;margin-right:10px"><div class="sxchip" id="sxSc2">M2 / THE GRID</div></div><div class="sxstate" id="sx2State">FIXED</div></div>
-      <div class="sxline"></div>
-
-      <div id="m2CountInDisplay" class="sxcountin" style="display:none;">
-        <div class="cilab">COUNT IN</div>
-        <div class="segwrap" id="segCount2"></div>
-        <div id="m2CountInBeat" style="display:none">1</div>
-      </div>
-
-      <div id="m2SessionMain" class="sxmain">
-        <div class="sxpanel sxhero">
-          <div class="sxlab"><span id="sx2BpmLab">BPM</span><span id="sx2Meter">4/4 · 8th</span></div>
-          <div class="segwrap" id="segBpm2"></div>
-        </div>
-
-        <div class="sxpanel">
-          <div class="sxlab"><span>GRID</span><span id="sx2Pos">C1 · 1</span></div>
-          <div id="sessionGridScroll" class="sxgwrap">
-            <div id="sessionGridHeader" style="display:none"></div>
-            <div id="sessionBeatGrid"></div>
-          </div>
-        </div>
-
-        <div class="sxgrid">
-          <div class="sxpanel" style="margin-top:0">
-            <div class="sxlab"><span id="sx2StepLab">STEP</span></div>
-            <div class="segwrap" id="segTime2"></div>
-          </div>
-          <div class="sxpanel" style="margin-top:0">
-            <div class="sxlab"><span>ROUND</span></div>
-            <div class="segwrap" id="segRound2"></div>
-          </div>
-        </div>
-
-        <div class="sxpanel">
-          <div class="sxlab"><span>TOTAL</span><span id="sx2TotalTxt">—</span></div>
-          <div class="sxbar"><i id="sx2Prog"></i></div>
-        </div>
-
-        <div class="sxsteps" id="m2ProgressCard"><div class="sthd"><span>TEMPOS</span><span id="m2StepsCount"></span></div><div id="m2StepsList"></div></div>
-
-        <div style="display:none">
-          <div id="m2LiveBpm">80</div><div id="m2LiveTime">—</div><div id="m2TotalTime"></div><div id="round2Ind"></div>
+    <div id="m2Session" class="sxsession" data-sx="2" style="display:none;">
+      <div class="sxin">
+        <div class="sxt"><span class="sxchip" id="sxSc2">The Grid</span><span class="lab" id="sxMeter2"></span></div>
+        <div id="m2CountInDisplay" class="sxcin" style="display:none;"><span class="lab">COUNT IN</span><div class="d" id="segCount2"></div><div class="cid" id="ciDots2"></div><div id="m2CountInBeat" style="display:none"></div></div>
+        <div id="m2SessionMain" class="sxmain">
+          <div class="sxhero" id="sxHero2"></div>
+          <div class="sxword" id="sxWord2"></div>
+          <div class="mg" id="sxCtl2"></div>
+          <div class="sxinf" id="sxInf2"></div>
+          <div style="display:none"><div id="m2LiveBpm"></div><div id="m2LiveTime"></div><div id="m2TotalTime"></div></div>
         </div>
       </div>
-
-      <div class="sxpausetag">EN PAUSA</div>
-      <div class="sxctl">
-        <button id="m2PauseBtn" class="sxpause">PAUSE</button>
-        <button id="m2StopBtn" class="sxstopb">STOP</button>
-      </div>
+      <div class="bt"><button type="button" id="m2PauseBtn">PAUSE</button><button type="button" id="m2StopBtn">STOP</button></div>
+      <div class="sxbd"></div>
+      <div class="pop" id="sxPop2" role="dialog"></div>
+      <div class="sxfin" id="sxFin2"></div>
     </div>
   </div>
 </div>
@@ -1337,6 +1287,14 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
   </div>
 </div>
 
+<div class="h9-sheet" id="shSaveAsk">
+  <div class="h9-grip"></div><div class="h9-shead"><div><div class="h9-stitle">GUARDAR ESCENA</div><div class="h9-ssub" id="svAskSub"></div></div></div>
+  <div>
+    <div class="h9-foot" id="svAskFoot" style="margin:0 0 12px"></div>
+    <div class="sv-opts"><button class="btn-go" id="svUpd">ACTUALIZAR</button><button class="sv-new" id="svNew">GUARDAR UNA NUEVA</button><button class="btn-quiet" data-close="shSaveAsk">CANCELAR</button></div>
+  </div>
+</div>
+
 <div class="h9-sheet" id="shSceneAct">
   <div class="h9-grip"></div><div class="h9-shead"><div><div class="h9-stitle" id="shSceneTtl">ESCENA</div><div class="h9-ssub" id="shSceneSub"></div></div><button class="h9-done" data-close="shSceneAct">LISTO</button></div>
   <div><div class="h9-menu">
@@ -1403,14 +1361,6 @@ button:disabled.btn-go,button:disabled.btn-del,button:disabled.btn-stop{backgrou
 </div>
 
 <div id="m2Dim"></div>
-<div class="sxover" id="sx2StopConfirm"><div class="sxbox">
-  <h4>DETENER LA SESIÓN</h4><p>Se perderá el avance de esta sesión.</p>
-  <div class="r"><button class="no" id="sx2StopNo">SEGUIR</button><button class="yes" id="sx2StopYes">DETENER</button></div>
-</div></div>
-<div class="sxover" id="sx2End"><div class="sxbox sxend">
-  <h4>SESIÓN COMPLETA</h4><div class="big" id="sx2EndTotal">—</div><p id="sx2EndSub"></p>
-  <div class="r"><button class="ok" id="sx2EndOk">LISTO</button></div>
-</div></div>
 <!-- Bluetooth Delay Modal -->
 </body>
 <script>
@@ -1658,6 +1608,8 @@ class MetronomeEngine {
   }
 
   pause() {
+    if (this._live) { const f = this._live; this._live = null; f(); }
+    if (this.onLive) this.onLive();
     const mg = this.audio._master;
     const ctx = this.audio._ctx;
     if (mg && ctx) mg.gain.setValueAtTime(0, ctx.currentTime);
@@ -1723,7 +1675,8 @@ class MetronomeEngine {
     // Visual callback — skip when paused
     if (!isPaused && this.onVisualBeat) {
       const snap = {
-        beat: this.beat, isDownbeat,
+        beat: this.beat, sub: this.subStep, isDownbeat,
+        silent: this.silentBar, bar: this.barCount, ph: m1.phaseMode,
         barStepCount: this.barStepCount,
         barStepSize:  this.barStepSize,
         barStepMode:  this.barStepMode,
@@ -1749,7 +1702,7 @@ class MetronomeEngine {
     if (this.silentEnabled) {
       this.barCount++;
       this.silentBar = this.silentRandom
-        ? Math.random() > this.playBars / (this.playBars + this.silentBars)
+        ? Math.random() < 0.25                      // al azar: cerca de 1 de cada 4
         : (this.barCount % (this.playBars + this.silentBars)) >= this.playBars;
     }
 
@@ -1762,6 +1715,14 @@ class MetronomeEngine {
     }
 
     if (this.onBarEnd) this.onBarEnd(t);
+
+    // Cambios hechos durante la sesión: entran justo al empezar el compás que sigue
+    if (this._live) {
+      const f = this._live, gen = this._gen;
+      this._live = null; f();
+      VisualTimer.set(() => { if (this._gen === gen && this.onLive) this.onLive(); },
+        Math.max(0, VisualTimer.delay(this.nextTime) - 8));
+    }
   }
 }
 
@@ -1912,8 +1873,9 @@ class M2Mode {
         const preset = TONE_PRESETS[(typeof m1TonePreset !== 'undefined' ? m1TonePreset : 0)] || TONE_PRESETS[0];
         this.engine.audio.playClick(time, isBeatOne ? 'accent' : 'beat', preset);
       }
-      this._gridBeat++;
-      if (this.onGridBeat) this.onGridBeat({ col, beat, isDownbeat, isBeatOne });
+      this._gridBeat = (this._gridBeat + 1) % this.totalCols;
+      const g0 = this.engine._gen;
+      VisualTimer.set(() => { if (this.engine._gen === g0 && this.onGridBeat) this.onGridBeat({ col }); }, VisualTimer.delay(time));
       return;
     }
 
@@ -2717,47 +2679,9 @@ function setupM1Visual() {
   };
 }
 
-//  Step list 
-function buildStepsList(steps, listId) {
-  const list = $(listId); if (!list) return;
-  list.innerHTML = '';
-  let n = 0;
-  steps.forEach((s, i) => {
-    const el = document.createElement('div');
-    el.className = 'step-item'; el.dataset.idx = i;
-    const mins = s.dur || 0, secs = Math.round(mins * 60);
-    const dur = Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0');
-    if (s.isRest) {
-      el.innerHTML = `<i></i><b>Rest</b><u>${dur}</u>`;
-    } else {
-      n++;
-      el.innerHTML = `<i>${String(n).padStart(2, '0')}</i><b>${s.bpm} BPM</b><u>${dur}</u>`;
-    }
-    list.appendChild(el);
-  });
-  const cnt = $(listId.replace('List', 'Count'));
-  if (cnt) cnt.textContent = n + (n === 1 ? ' step' : ' steps');
-}
-
-function updateActiveStep(listId, idx) {
-  document.querySelectorAll(`#${listId} .step-item`).forEach((el,i) => {
-    el.classList.toggle('active', i===idx);
-    el.classList.toggle('done', i<idx);
-    if (i===idx) el.scrollIntoView({ block:'center', behavior:'smooth' });
-  });
-}
-
 //  Pause button 
-const SVG_PAUSE = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="4" y="3" width="4.5" height="14" rx="1.5" fill="white"/><rect x="11.5" y="3" width="4.5" height="14" rx="1.5" fill="white"/></svg>';
-const SVG_PLAY  = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 3.5L17 10L5 16.5V3.5Z" fill="white"/></svg>';
 
-function setPauseBtn(paused) {
-  ['m1PauseBtn','m2PauseBtn'].forEach(id => {
-    const btn = $(id); if (!btn) return;
-    btn.innerHTML = paused ? SVG_PLAY : SVG_PAUSE;
-    btn.style.background = paused ? '#16a34a' : '#2563eb';
-  });
-}
+function setPauseBtn(paused) {}   // la capa de sesión la reemplaza
 
 function stopM1UI() {
   const setup = $('m1Setup'), sess = $('m1Session');
@@ -2769,13 +2693,17 @@ function stopM1UI() {
 }
 
 //  Count-in 
-function wireCountIn(countInOn, onDone) {
+// Lo que falta para arrancar la sesión: si se pausa en pleno count-in, al
+// reanudar hay que empezarla, no continuar un paso que todavía no existe.
+let _sessBegin = null, _endT = 0;
+function wireCountIn(countInOn, onDone, mode = 1) {
   if (!countInOn) { metro.onCountInBeat = null; metro.onCountInEnd = null; onDone(); return; }
-  const ci = $('countInDisplay'), sm = $('m1SessionMain'), cb = $('countInBeat');
-  if (cb) cb.textContent = '1';          // sin esto queda el último número de la sesión anterior
+  const two = mode === 2;
+  const ci = $(two ? 'm2CountInDisplay' : 'countInDisplay'), sm = $(two ? 'm2SessionMain' : 'm1SessionMain');
+  if (window.sxCount) sxCount(1);        // sin esto queda el último número de la sesión anterior
   if (ci) ci.style.display = '';
   if (sm) sm.style.display = 'none';
-  metro.onCountInBeat = beatNum => { if (cb) cb.textContent = beatNum; };
+  metro.onCountInBeat = n => { if (window.sxCount) sxCount(n); };
   metro.onCountInEnd  = () => {
     if (ci) ci.style.display = 'none';
     if (sm) sm.style.display = '';
@@ -2834,14 +2762,17 @@ function buildRampSteps() {
 }
 
 //  M1 Start 
+function sxQuiet() { clearTimeout(_endT); _endT = 0; metro.stop(); _keepWake = false; WakeLock.release(); }
 $('m1StartBtn').addEventListener('click', () => {
+  if (_endT) sxQuiet();
+  metro._live = null; window.sxSteps = null;
   audio.getCtx().resume(); // anchor resume as close to the tap gesture as possible
   const countInOn  = m1CountBars;
   const steps      = m1SpeedMode === 'ramp' ? buildRampSteps() : buildFixedSteps();
   const roundSteps  = steps.filter(s => !s.isRest);
   const totalRounds = roundSteps.length;
 
-  buildStepsList(steps, 'm1StepsList');
+  window.sxSteps = steps;
 
   _inSilentRest = false;
   _isUserPaused = false;
@@ -2890,7 +2821,6 @@ $('m1StartBtn').addEventListener('click', () => {
     }
 
     $('m1LiveBpm').textContent = step.isRest ? 'Rest' : step.bpm;
-    updateActiveStep('m1StepsList', idx);
     if (idx > 0 && !isSilentRest) { // silent rest already notified before pause() above
       if (step.isRest) {
         audio.chime([660, 440], 160);
@@ -2910,8 +2840,7 @@ $('m1StartBtn').addEventListener('click', () => {
     metro.running = false;
     session.stop();
     audio.chime([523,659,784,1047], 180);
-    showToast('Session complete! 🎉', 'success');
-    setTimeout(() => { metro.stop(); stopM1UI(); }, 3500);
+    _endT = setTimeout(sxQuiet, 3500);     // la pantalla final queda hasta tocar LISTO
   };
 
   session.onTick = s => {
@@ -2951,7 +2880,8 @@ $('m1StartBtn').addEventListener('click', () => {
   if (audio._master && audio._ctx)
     audio._master.gain.setValueAtTime(1, audio._ctx.currentTime);
 
-  wireCountIn(countInOn, () => { session.load(steps); session.start(); });
+  _sessBegin = () => { _sessBegin = null; session.load(steps); session.start(); };
+  wireCountIn(countInOn, _sessBegin);
 
   $('m1Setup').style.display   = 'none';
   $('m1Session').style.display = '';
@@ -2968,8 +2898,7 @@ $('m1PauseBtn').addEventListener('click', () => {
     const countInOn = m1CountBars;
     if (!_inSilentRest) {
       metro.resume(countInOn);
-      wireCountIn(countInOn, () => session.resumeStep());
-      if (!countInOn) session.resumeStep();
+      wireCountIn(countInOn, _sessBegin || (() => session.resumeStep()));
     } else {
       // Still inside a silent rest — keep metro stopped, just resume the rest countdown
       session.resumeStep();
@@ -3113,7 +3042,7 @@ function buildM2Grid(targetId = 'beatGridM2') {
   const container = $(targetId); if (!container) return;
   const cols = m2TotalCols();
   const cpm = m2TimeSig * m2Subdiv;
-  const dark = targetId === 'sessionBeatGrid';
+  const dark = false;
 
   while (m2Pattern.length < M2_ROWS) m2Pattern.push([]);
   m2Pattern = m2Pattern.slice(0, M2_ROWS).map(row => Array.from({length: cols}, (_, i) => (row||[])[i] ?? false));
@@ -3237,6 +3166,7 @@ function m2CellPaint(btn, bgOverride){
 function setupM2Visual() {
   m2.onGridBeat = ({ col }) => {
     m2ActiveCol = col;
+    if (window.sxGridBeat && sxGridBeat(col)) return;   // en sesión pinta la pantalla de sesión
     if (window.m2SessionPos) window.m2SessionPos(col);
     // Update dots
     document.querySelectorAll('[data-dot-col]').forEach(dot => {
@@ -3244,7 +3174,8 @@ function setupM2Visual() {
     });
     // El cursor del grid de configuración solo aparece al probar el patrón
     const testing = $('m2TestBtn')?.classList.contains('active');
-    const sel = testing ? '#sessionBeatGrid button, #beatGridM2 button' : '#sessionBeatGrid button';
+    if (!testing) return;
+    const sel = '#beatGridM2 button';
     document.querySelectorAll(sel).forEach(btn => {
       const c = +btn.dataset.col;
       m2CellPaint(btn, c===col ? (m2Pattern[+btn.dataset.row]?.[c] ? '#FF5A00' : null) : null);
@@ -3309,7 +3240,7 @@ function m2PasteCellAt(r, c) {
   return row[dc];
 }
 function m2RefreshGrid() {
-  ['beatGridM2', 'sessionBeatGrid'].forEach(id => {
+  ['beatGridM2'].forEach(id => {
     const grid = $(id); if (!grid) return;
     grid.querySelectorAll('button[data-row]').forEach(btn => {
       const r = +btn.dataset.row, c = +btn.dataset.col;
@@ -3746,13 +3677,15 @@ $('measuresPills')?.addEventListener('click', e => {
 });
 
 $('m2StartBtn')?.addEventListener('click', () => {
+  if (_endT) sxQuiet();
+  metro._live = null;
   audio.getCtx().resume(); // anchor resume as close to the tap gesture as possible
   const countInOn = m2CountBars;
   const steps = m2SpeedMode === 'ramp' ? buildM2RampSteps() : buildM2FixedSteps();
   const roundSteps  = steps.filter(s => !s.isRest);
   const totalRounds = roundSteps.length;
 
-  buildM2Grid('sessionBeatGrid');
+  window.sxSteps = steps;
   setupM2Visual();
   m2.configure({
     pattern: m2Pattern.map(r => [...r]),
@@ -3815,7 +3748,6 @@ $('m2StartBtn')?.addEventListener('click', () => {
     }
 
     $('m2LiveBpm').textContent = step.isRest ? 'Rest' : step.bpm;
-    updateActiveStep('m2StepsList', idx);
     if (idx > 0 && !isSilentRest) { // silent rest already notified before pause() above
       if (step.isRest) {
         audio.chime([660, 440], 160);
@@ -3835,15 +3767,7 @@ $('m2StartBtn')?.addEventListener('click', () => {
     metro.running = false;
     session.stop();
     audio.chime([523,659,784,1047], 180);
-    showToast('Session complete! 🎉', 'success');
-    setTimeout(() => {
-      metro.stop();
-      $('m2Session').style.display = 'none';
-      $('m2Setup').style.display   = '';
-      _keepWake = false; WakeLock.release();
-      document.querySelector('.app-header').style.display='';
-      document.body.classList.remove('sx-dark');
-    }, 3500);
+    _endT = setTimeout(sxQuiet, 3500);
   };
 
   session.onTick = s => {
@@ -3870,29 +3794,8 @@ $('m2StartBtn')?.addEventListener('click', () => {
   if (audio._master && audio._ctx)
     audio._master.gain.setValueAtTime(1, audio._ctx.currentTime);
 
-  // Wire count-in
-  if (!countInOn) {
-    metro.onCountInBeat = null; metro.onCountInEnd = null;
-    session.load(steps); session.start();
-  } else {
-    const ci = $('m2CountInDisplay'), sm = $('m2SessionMain'), cb = $('m2CountInBeat');
-    if (cb) cb.textContent = '1';        // sin esto queda el último número de la sesión anterior
-    if (ci) ci.style.display = '';
-    if (sm) sm.style.display = 'none';
-    metro.onCountInBeat = n => { if (cb) cb.textContent = n; };
-    metro.onCountInEnd  = () => {
-      if (ci) ci.style.display = 'none';
-      if (sm) sm.style.display = '';
-      session.load(steps); session.start();
-    };
-  }
-
-  // Build steps list
-  buildStepsList(steps, 'm2StepsList');
-  updateActiveStep('m2StepsList', session.current ?? 0);   // el paso 0 ya había pasado al construirla
-  const prog = $('m2ProgressCard');
-  if (prog) prog.style.display = m2SpeedMode === 'ramp' ? '' : 'none';
-  $('m2SessionMain')?.classList.toggle('has-list', m2SpeedMode === 'ramp');
+  _sessBegin = () => { _sessBegin = null; session.load(steps); session.start(); };
+  wireCountIn(countInOn, _sessBegin, 2);
 
   $('m2Setup').style.display   = 'none';
   $('m2Session').style.display = '';
@@ -3912,7 +3815,8 @@ $('m2PauseBtn')?.addEventListener('click', () => {
       if (audio._master && audio._ctx)
         audio._master.gain.setValueAtTime(1, audio._ctx.currentTime);
     }
-    if (!countInOn) session.resumeStep();
+    if (_inSilentRest) session.resumeStep();
+    else wireCountIn(countInOn, _sessBegin || (() => session.resumeStep()), 2);
     setPauseBtn(false);
   } else {
     _isUserPaused = true;
@@ -4014,6 +3918,7 @@ function m1ApplyConfig(c) {
   if (ss) ss.style.display = phaseOn ? 'none' : '';
   if (c.phaseDiv) { setPill('subDivTabs', 'data-div', c.phaseDiv); buildBeatGrid(c.phaseDiv); }
   phaseBeat = c.phaseBeat ?? 0;
+  $('beatGrid')?.querySelectorAll('.pill').forEach((p, i) => { p.classList.remove('sel'); p.classList.toggle('sel-coral', i === phaseBeat); });
   anchorBars = c.anchorBars ?? 1;
   shiftBars  = c.shiftBars  ?? 1;
   setPill('anchorMeasures', 'data-m', anchorBars);
@@ -4117,7 +4022,7 @@ $('svOk')?.addEventListener('click', () => {
   showToast(`"${name}" guardada en ${scenes.projectName(_pendSaveProj)}`, 'success');
   if ($('scScreen').style.display !== 'none') { scProject = _pendSaveProj; scRender(); }
 });
-$('m1SaveSceneBtn')?.addEventListener('click', () => openSaveDialog(1, m1GetConfig()));
+$('m1SaveSceneBtn')?.addEventListener('click', () => scSavePress(1));
 
 //  Scenes y Projects (H9a)
 // iPad en ventana: iPadOS dibuja sus tres botones encima de la esquina superior
@@ -4132,7 +4037,7 @@ function winInset(){
 }
 winInset(); addEventListener('resize', winInset);
 
-const APP_VERSION = '26.12.22.2131.04';   // año.mes.día.horaminuto.segundo
+const APP_VERSION = '26.12.24.0934.06';   // año.mes.día.horaminuto.segundo
 const SIN = SceneService.SIN;
 let scProject = SIN;      // project activo
 let scFilter  = 'all';    // all | 1 | 2
@@ -4350,11 +4255,11 @@ function scPaintActive(){
     bar.style.display = a ? '' : 'none';
     bar.parentElement.classList.toggle('has-sc', !!a);
     chip.classList.toggle('sc', !!a);
-    if (!a) { chip.textContent = mode === 2 ? 'M2 / THE GRID' : 'M1 / METRONOME'; return; }
+    if (!a) { chip.textContent = mode === 2 ? 'The Grid' : 'Metronome'; return; }
     const dirty = JSON.stringify(scGetCfg(mode)) !== a.base;
     bar.querySelector('b').textContent = a.name;
-    bar.querySelector('.up').style.display = dirty ? '' : 'none';
-    chip.textContent = `M${mode} · ${a.name}`;
+    bar.querySelector('.chg').style.display = dirty ? '' : 'none';
+    chip.textContent = a.name;
     if (dirty) chip.appendChild(document.createElement('i'));
   });
 }
@@ -4364,12 +4269,25 @@ function scLoadScene(s){
   scSetActive(s.mode, s.name, s.project);
   showToast(`"${s.name}" cargada`, 'success');
 }
-document.querySelectorAll('[data-scup]').forEach(b => b.addEventListener('click', () => {
-  const mode = +b.dataset.scup, a = scActive[mode]; if (!a) return;
-  scenes.save(a.name, mode, scGetCfg(mode), a.project);
-  scSetActive(mode, a.name, a.project);
+// SAVE: con una escena vigente pregunta; sin ella va directo a guardar una nueva
+let _svMode = 1;
+function scSavePress(mode){
+  const a = scActive[mode];
+  if (!a || !scenes.load(a.name, mode, a.project)) { openSaveDialog(mode, scGetCfg(mode)); return; }
+  _svMode = mode;
+  const dirty = JSON.stringify(scGetCfg(mode)) !== a.base;
+  $('svAskSub').textContent = `M${mode} · ${scenes.projectName(a.project)}`;
+  $('svAskFoot').textContent = dirty ? 'Actualizar reemplaza lo que tenía esa escena.' : `"${a.name}" no tiene cambios sin guardar.`;
+  $('svUpd').textContent = `ACTUALIZAR "${a.name}"`;
+  shOpen('shSaveAsk');
+}
+$('svUpd').addEventListener('click', () => {
+  const a = scActive[_svMode]; shClose('shSaveAsk'); if (!a) return;
+  scenes.save(a.name, _svMode, scGetCfg(_svMode), a.project);
+  scSetActive(_svMode, a.name, a.project);
   showToast(`"${a.name}" actualizada`, 'success');
-}));
+});
+$('svNew').addEventListener('click', () => { shClose('shSaveAsk'); openSaveDialog(_svMode, scGetCfg(_svMode)); });
 document.querySelectorAll('[data-scx]').forEach(b => b.addEventListener('click', () => scSetActive(+b.dataset.scx, null)));
 let _scPaintT = 0;
 ['click', 'input', 'change', 'pointerup'].forEach(ev => document.addEventListener(ev, () => {
@@ -4654,7 +4572,7 @@ function m2ApplyConfig(c) {
   if (c.refTonePreset !== undefined) { m2RefTone = +c.refTonePreset; setPill('m2RefBeatTonePills', 'data-rbtone', m2RefTone); }
 }
 
-$('m2SaveSceneBtn')?.addEventListener('click', () => openSaveDialog(2, m2GetConfig()));
+$('m2SaveSceneBtn')?.addEventListener('click', () => scSavePress(2));
 
 // ============================================================
 // CONFIG · RETRASO DE SALIDA · CALIBRACIÓN
@@ -4962,8 +4880,8 @@ $('calApply')?.addEventListener('click', () => {
       $$('rest2FixedGrp').style.display = m2SpeedMode==='ramp' ? 'none' : '';
       $$('rest2RampGrp').style.display  = m2SpeedMode==='ramp' ? '' : 'none';
     }
+    wheelsResync(); markPresets();   // ruedas y botones leen el valor real antes de mostrarse
     s.classList.add('open'); $$('h9Bd').classList.add('open');
-    setTimeout(()=>{ if(window.wheelsResync) wheelsResync(); },30);
   }
   function closeSheet(){
     document.querySelectorAll('.h9-sheet').forEach(s=>s.classList.remove('open'));
@@ -5387,7 +5305,7 @@ $('calApply')?.addEventListener('click', () => {
     });
     const rnd=$$('m1SilentRandom').checked;
     let html='';
-    if(rnd){ for(let i=0;i<8;i++) html += '<i class="'+(Math.random()<si/(pl+si)?'off':'')+'"></i>'; }
+    if(rnd){ for(let i=0;i<8;i++) html += '<i class="'+(Math.random()<.25?'off':'')+'"></i>'; }
     else { for(let i=0;i<pl;i++) html+='<i></i>'; for(let i=0;i<si;i++) html+='<i class="off"></i>'; }
     $$('cycPrev').innerHTML=html;
   }
@@ -5571,60 +5489,6 @@ $('calApply')?.addEventListener('click', () => {
     };
   }
 
-  // ---- pausa: oscurece todo menos los botones ----
-  $$('m1PauseBtn').addEventListener('click', ()=>{
-    setTimeout(()=>{
-      const paused = $$('m1PauseBtn').textContent.trim()==='RESUME';
-      $$('m1Session').classList.toggle('sx-paused', paused);
-    },20);
-  });
-
-  // ---- stop con confirmación ----
-  let _stopOK=false;
-  $$('m1StopBtn').addEventListener('click', e=>{
-    if(_stopOK){ _stopOK=false; return; }
-    e.stopPropagation(); e.preventDefault();
-    $$('sxStopConfirm').classList.add('open');
-  }, true);
-  $$('sxStopNo').addEventListener('click', ()=>$$('sxStopConfirm').classList.remove('open'));
-  $$('sxStopYes').addEventListener('click', ()=>{
-    $$('sxStopConfirm').classList.remove('open');
-    _stopOK=true; $$('m1StopBtn').click();
-  });
-  $$('sxEndOk').addEventListener('click', ()=>$$('sxEnd').classList.remove('open'));
-
-
-  // ---- fila de pulsos estilo secuenciador ----
-  let _pulseSub = 0, _pulseLastBeat = -1;
-  function buildPulse(){
-    const el=$$('beatDots'); if(!el) return;
-    const sub = Math.max(1, metro.subCount||1), beats = m1TimeSig||4;
-    const n = Math.min(beats*sub, 32);
-    let html='';
-    for(let i=0;i<n;i++) html += `<div class="pc ${i%sub===0?'b':'s'}${i===0?' b1':''}" data-p="${i}"></div>`;
-    el.innerHTML=html;
-    el.classList.toggle('many', n>8 && n<=16); el.classList.toggle('max', n>16);
-    el.dataset.sub=sub; el.dataset.beats=beats;
-    markAccent();
-  }
-  function markAccent(){
-    const el=$$('beatDots'); if(!el) return;
-    el.querySelectorAll('.pc').forEach(c=>c.classList.remove('acc'));
-    if(!phaseOn) return;
-    const sub=+el.dataset.sub||1;
-    const target = (m1.phaseMode==='shift') ? (m1.phaseBeat||0) : 0;
-    el.querySelectorAll('.pc').forEach((c,i)=>{ if(i%sub===target) c.classList.add('acc'); });
-  }
-  window.buildBeatDots = buildBeatDots = buildPulse;
-  function pulseLight(beat){
-    const el=$$('beatDots'); if(!el) return;
-    const sub=+el.dataset.sub||1;
-    if(beat!==_pulseLastBeat){ _pulseLastBeat=beat; _pulseSub=0; } else { _pulseSub=(_pulseSub+1)%sub; }
-    const idx = beat*sub + _pulseSub;
-    el.querySelectorAll('.pc').forEach((c,i)=>c.classList.toggle('on', i===idx));
-  }
-
-
   // ---- teclado numérico propio ----
   const KP_LABELS = {btDelayBox:'RETRASO · MS', m1FixedBpmBox:'TEMPO · BPM', startBpmBox:'INICIO · BPM', endBpmBox:'FINAL · BPM',
     m1DurMins:'DURACIÓN · MIN', m1DurSecs:'DURACIÓN · SEG', m1RoundsBox:'ROUNDS',
@@ -5792,20 +5656,23 @@ $('calApply')?.addEventListener('click', () => {
     e:'8,86 22,94 22,128 8,142', c:'92,86 92,142 78,128 78,94',
     i:'44,24 56,24 56,68 44,68', l:'44,92 56,92 56,136 44,136'
   };
+  // diagonales: solo aparecen encendidas (N, R)
+  const SEGX = { h:'24,26 34,26 46,58 46,70 40,70 24,40', k:'54,90 60,90 76,120 76,134 66,134 54,102' };
   const SEGMAP = {
     '0':'a1 a2 b c d1 d2 e f','1':'b c','2':'a1 a2 b g1 g2 e d1 d2','3':'a1 a2 b c g1 g2 d1 d2',
     '4':'f g1 g2 b c','5':'a1 a2 f g1 g2 c d1 d2','6':'a1 a2 f g1 g2 e c d1 d2','7':'a1 a2 b c',
-    '8':'a1 a2 b c d1 d2 e f g1 g2','9':'a1 a2 f b g1 g2 c d1 d2','-':'g1 g2','R':'a1 a2 f e b g1 g2 c',
+    '8':'a1 a2 b c d1 d2 e f g1 g2','9':'a1 a2 f b g1 g2 c d1 d2','-':'g1 g2','R':'a1 a2 f e b g1 g2 k','I':'a1 a2 i l d1 d2',
     'E':'a1 a2 f e g1 g2 d1 d2','S':'a1 a2 f g1 g2 c d1 d2','T':'a1 a2 i l','O':'a1 a2 b c d1 d2 e f',
-    'F':'a1 a2 f e g1 g2','N':'f e b c','P':'a1 a2 f e b g1 g2','A':'a1 a2 f e b c g1 g2','U':'f e b c d1 d2'
+    'F':'a1 a2 f e g1 g2','N':'f e b c h k','P':'a1 a2 f e b g1 g2','A':'a1 a2 f e b c g1 g2','U':'f e b c d1 d2'
   };
   function segDigit(ch, color, hgt){
     const on=(SEGMAP[ch]||'').split(' ').filter(Boolean);
     let p='';
     for(const k in SEGP){
       const lit=on.includes(k);
-      p+=`<polygon points="${SEGP[k]}" fill="${lit?color:'#1E1E22'}"/>`;
+      p+=`<polygon points="${SEGP[k]}" fill="${lit?color:'#19191D'}"/>`;
     }
+    for(const k in SEGX) if(on.includes(k)) p+=`<polygon points="${SEGX[k]}" fill="${color}"/>`;
     return `<svg viewBox="0 0 100 160" height="${hgt}" width="${hgt*100/160}" aria-hidden="true">${p}</svg>`;
   }
   function segSlash(color,hgt){
@@ -5821,141 +5688,332 @@ $('calApply')?.addEventListener('click', () => {
     el.innerHTML = [...t].map(c => c==='/' ? segSlash(color,hgt) : c===':' ? segColon(color,hgt) : c===' ' ? `<span style="width:${hgt*0.2}px"></span>` : segDigit(c,color,hgt)).join('');
   }
 
-  // alto del número grande: el mayor que entra en su panel. Con menos de tres
-  // cifras usa el tamaño de tres, para que no salte entre 99 y 100.
-  function segFit(el, text, min){
-    const w=el.clientWidth, H=el.clientHeight;
-    if(!w || !H) return min;
-    const ch=[...String(text)], unit=c=> c===':' ? 30/160 : c==='/' ? 60/160 : 100/160;
-    const units=Math.max(ch.reduce((a,c)=>a+unit(c),0), 3*100/160), gaps=4*(Math.max(ch.length,3)-1);
-    return Math.floor(Math.min(200, H, (w-gaps)/units));
+  // ================= SESIÓN (M1 y M2) =================
+  // Una sola pantalla negra. Blanco: solo el tempo. Naranja: solo dónde va.
+  const SXC={bpm:'#F4F6FA',now:'#FF7030',red:'#FF3D30',pk:'#F2478F',bl:'#4FA6E6',gr:'#4ADE80',cy:'#4FD1DE',ye:'#F2C94C',vi:'#9B7BF0',te:'#2FC4A0',gy:'#A6A6AE',off:'#2B2B31'};
+  const SXPH=[['8','8th',['y']],['t','Triplet',['trip','let']],['16','16th',['e','y','a']]];
+  const SX={on:0, steps:[], idx:0, left:0, pop:'', beats:4, sub:1, ph:false, phb:0, last:null, dirty:false, pend:new Set(), app:new Set()};
+  const sxEl=k=>$$(k+SX.on), sxRoot=()=>$$('m'+SX.on+'Session');
+  const sxDiv=()=>getPill('subDivTabs','data-div')||'4';
+  const sxFam=()=>Math.max(0,SXPH.findIndex(f=>f[0]===sxDiv()));
+  const sxPhName=()=>phaseBeat ? SXPH[sxFam()][2][phaseBeat-1] : '1';
+  const sxSecs=s=>Math.round((s.dur??0)*60);
+  const sxRamp=()=>(SX.on===2?m2SpeedMode:m1SpeedMode)==='ramp';
+  const sxSig=()=>SX.on===2 ? (SIGNAMES[m2TimeSig]||'4/4').replace('6/8','6/4') : (SIGNAMES[m1TimeSig]||'4/4');
+  const sxSub=()=>SX.on===2 ? (({1:'Quarter',2:'8th',3:'Triplet',4:'16th',6:'16th trip.',8:'32nd'})[m2Subdiv]||'Quarter')
+                            : phaseOn ? 'Phase en '+sxPhName() : (SUBNAMES[m1SubdivNum]||'Quarter');
+  function sxUnits(t){ return [...t].reduce((a,c)=>a+(c===':'?30:c==='/'?60:100)/160,0); }
+  // alto más grande que entra en ese ancho, sin pasar de max
+  function sxFitH(t,w,max){ return Math.floor(Math.min(max,(w-4*(t.length-1))/sxUnits(t))); }
+  function sxSeg(t,c,hh){ const d=document.createElement('div'); segRender(d,t,c,hh); return `<div class="d gl" role="img" aria-label="${t}">${d.innerHTML}</div>`; }
+  const sxW=()=>Math.max(240,sxRoot().clientWidth-32);
+
+  // ---- íconos ----
+  const sxSvg=(w,x,l)=>`<svg width="${w*1.1}" height="44" viewBox="0 0 ${w} 40" fill="none" stroke-linecap="square" ${l?'class="gl"':''} aria-hidden="true">${x}</svg>`;
+  const SXI={
+    sig:t=>sxSvg(50,`<path d="M9 10h40v28H9z" fill="#5B3FB0"/><path d="M3 2h40v28H3z" fill="${SXC.vi}"/><text x="23" y="22" text-anchor="middle" font-family="Geist,sans-serif" font-weight="500" font-size="17" fill="#0A0A0B">${t}</text>`,1),
+    notes:(k,l)=>{
+      const g=k>4?6.6:k>2?10:16, w=(k-1)*g, x0=33-w/2, C=l?SXC.bl:SXC.off, bm={2:1,3:1,4:2,6:2,8:3}[k]||0, rr=k>4?3.1:4.4; let q='';
+      for(let i=0;i<k;i++){ const x=x0+i*g; q+=`<ellipse cx="${x-rr*.75}" cy="34" rx="${rr}" ry="${rr*.78}" fill="${C}" transform="rotate(-18 ${x-rr*.75} 34)"/><path d="M${x} 33V8" stroke="${C}" stroke-width="2.2"/>`; }
+      for(let j=0;j<bm;j++) q+=`<path d="M${x0-1.1} ${7+j*6}H${x0+w+1.1}" stroke="${C}" stroke-width="4.2" stroke-linecap="butt"/>`;
+      if(k===3||k===6) q+=`<text x="33" y="1.5" text-anchor="middle" font-family="Geist,sans-serif" font-weight="500" font-size="11" fill="${l?SXC.red:SXC.off}">${k}</text>`;
+      return sxSvg(66,q,l);
+    },
+    phase:(k,t,l)=>{
+      const z=13, g=(60-k*z)/(k-1), X=i=>3+i*(z+g); let q='';
+      for(let i=0;i<k;i++) q+=`<path d="M${X(i)} 23h${z}v${z}h-${z}z" fill="${!l?SXC.off:i===t?SXC.pk:i?SXC.off:SXC.gy}"/>`;
+      const a=X(0)+6.5, e=X(t)+6.5;
+      if(t) q+=`<path d="M${a} 17V7H${e}v5" stroke="${l?SXC.gy:SXC.off}" stroke-width="2.6"/><path d="M${e-6} 11h12l-6 8z" fill="${l?SXC.pk:SXC.off}"/>`;
+      return sxSvg(66,q,l);
+    },
+    silent:(p,q,az,l)=>{
+      if(az){ p=6; q=2; }
+      const N=p+q, bw=Math.min(9,(62-(N-1)*3)/N), x0=33-(N*bw+(N-1)*3)/2; let o='';
+      for(let i=0;i<N;i++){ const on=az?i!==2&&i!==5:i<p, x=x0+i*(bw+3);
+        o+=`<path data-sb="${i}" d="M${x} ${on?5:29}h${bw}V35h-${bw}z" fill="${!l?SXC.off:on?SXC.te:SXC.red}"/>`; }
+      return sxSvg(66,o,l);
+    }
+  };
+  const SXB={
+    pause:`<path d="M3 1h6v18H3zM13 1h6v18h-6z" fill="${SXC.ye}"/>`, play:`<path d="M4 1l15 9-15 9z" fill="${SXC.gr}"/>`,
+    stop:`<path d="M2 1h18v18H2z" fill="${SXC.red}"/>`, ok:`<path d="M3 10l6 6L20 4" stroke="${SXC.gr}" stroke-width="3.4" stroke-linecap="square"/>`
+  };
+  const sxBtn=(ic,t)=>`<svg class="gl" width="22" height="20" viewBox="0 0 22 20" fill="none" aria-hidden="true">${SXB[ic]}</svg>${t}`;
+
+  // ---- tempo y beats ----
+  function sxHero(){
+    const el=sxEl('sxHero'), st=SX.steps[SX.idx]; if(!st || !el.clientWidth) return;
+    const w=el.clientWidth, bpm=String(st.bpm), three=bpm.length<3?'888':bpm;   // mismo tamaño entre 99 y 100
+    if(SX.on===2){
+      el.innerHTML=`<div><div class="lab" style="margin-bottom:12px">BPM</div>${sxSeg(bpm,SXC.bpm,sxFitH(three,w-155,el.clientHeight-26))}</div>
+        <div style="text-align:right"><div class="lab" style="margin-bottom:12px">REFERENCE BEAT</div><div class="sw" style="--k:${SXC.gr};justify-content:flex-end">${['Off','On'].map((t,i)=>`<button type="button" data-ref="${i}" aria-pressed="${m2.refBeat===!!i}" class="${m2.refBeat===!!i?'on':''}">${t}</button>`).join('')}</div></div>`;
+      return;
+    }
+    const H=el.clientHeight, N=SX.beats, c=SX.sub, av=Math.round(Math.min(140,w*.32)), rh=(H-(N-1)*5)/N;
+    let z=Math.floor(Math.min(rh,42,(av-(c-1)*4)/c)), cols=c;
+    if(z<13 && c>4){ cols=c/2; z=Math.floor(Math.min((rh-3)/2,22,(av-(cols-1)*4)/cols)); }   // dos filitas por beat
+    const cw=cols*z+(cols-1)*4; let b='';
+    for(let i=0;i<N;i++){
+      let q=''; for(let j=0;j<c;j++) q+=`<div class="sq${j?'':' h'}" style="width:${z}px;height:${z}px"></div>`;
+      b+=`<div><b>${i+1}</b><div class="vr" style="gap:${cols<c?'3px 4px':'4px'};grid-template-columns:repeat(${cols},${z}px)">${q}</div></div>`;
+    }
+    const bw=Math.max(cw,64)+21, nw=w-bw-16;
+    el.innerHTML=`<div class="vb" style="width:${bw}px;grid-template-rows:repeat(${N},minmax(0,1fr))">${b}</div><div class="sxnum"><span class="lab">BPM</span>${sxSeg(bpm,SXC.bpm,sxFitH(three,nw,Math.min(130,H*.75)))}</div>`;
+    SX.sq=[...el.querySelectorAll('.sq')]; SX.nb=[...el.querySelectorAll('.vb b')]; SX.last=null;
+  }
+  function sxLight(s){
+    if(SX.on!==1 || !SX.sq) return;
+    if(SX.last){ SX.last.style.background=''; SX.last.style.boxShadow=''; SX.last=null; }
+    SX.nb.forEach((b,i)=>b.classList.toggle('on',i===s.beat));
+    const shift=SX.ph && s.ph==='shift';
+    const N=playBars+silentBars;
+    if(s.sub===0 && s.beat===0) sxEl('sxCtl').querySelectorAll('[data-sb]').forEach(p=>p.setAttribute('opacity', !silentOn||silentRandom||SX.pend.has('si')||+p.dataset.sb===s.bar%N ? 1 : .32));
+    if(SX.ph && s.sub!==(shift?SX.phb:0)) return;
+    const e=SX.sq[s.beat*SX.sub+s.sub]; if(!e) return;
+    const c=shift ? SXC.pk : s.beat+s.sub ? SXC.bl : SXC.gr;
+    if(s.silent) e.style.boxShadow='inset 0 0 0 2px '+SXC.red;       // el compás corre, pero no suena
+    else { e.style.background=c; e.style.boxShadow='0 0 10px '+c+'77'; }
+    SX.last=e;
   }
 
-  // STEP y ROUND: 58 px, o menos si el texto es largo (10:00, 12/15)
-  function segSmall(el, text){
-    const max = el.closest('#m2SessionMain.has-list') ? 44 : 58, w=el.clientWidth;
-    if(!w) return max;
-    const ch=[...String(text)], u=ch.reduce((a,c)=>a+(c===':' ? 30 : c==='/' ? 60 : 100)/160,0);
-    return Math.floor(Math.min(max, (w-4*(ch.length-1))/u));
+  // ---- los cuatro controles de M1 ----
+  function sxCtl(){
+    if(SX.on!==1) return;
+    const cnt=SUBDIVISIONS[SUBDIV_NUM_MAP[m1SubdivNum]].count, f=sxFam(), pk=SXPH[f][2].length+1;
+    const K=(k,ic,v,nm,c,off,dis)=>`<button type="button" data-k="${k}" aria-label="${nm}: ${v}" ${dis?'disabled':''}><span class="${SX.pend.has(k)||SX.app.has(k)?'w':''}">${ic}</span><b class="${off?'off':''}" ${off?'':`style="color:${c}"`}>${v}</b><span class="lab">${nm}</span></button>`;
+    $$('sxCtl1').innerHTML =
+      K('sg',SXI.sig(sxSig()),sxSig(),'SIG',SXC.vi) +
+      K('sub',SXI.notes(cnt,!phaseOn),SUBNAMES[m1SubdivNum]||'Quarter','SUBDIV',SXC.bl,phaseOn,phaseOn) +
+      K('ph',SXI.phase(pk,phaseOn?phaseBeat:phaseBeat||1,phaseOn),phaseOn?'en '+sxPhName():'Off','PHASE',SXC.pk,!phaseOn) +
+      K('si',SXI.silent(playBars,silentBars,silentRandom,silentOn),!silentOn?'Off':silentRandom?'Azar':playBars+' y '+silentBars,'SILENT',SXC.te,!silentOn);
   }
+  // El cambio queda en la configuración al tocarlo y suena desde el próximo compás
+  function sxChange(k,fn){
+    fn(); SX.pend.add(k); SX.dirty=true;
+    metro._live=sxApply; sxCtl(); sxPop();
+  }
+  function sxApply(){
+    const p=SX.pend; SX.app=new Set([...SX.app,...p]); SX.pend=new Set();
+    metro.beatsPerBar=m1TimeSig;
+    m1.phaseOn=phaseOn; m1.phaseBeat=phaseBeat; m1.anchorBars=anchorBars; m1.shiftBars=shiftBars;
+    if(p.has('ph')){ m1.phaseMode='anchor'; m1._phaseCount=0; }
+    m1.subDiv = phaseOn ? (DIV_MAP[sxDiv()]||'4') : (SUBDIV_NUM_MAP[m1SubdivNum]||'4');
+    metro.subCount = SUBDIVISIONS[m1.subDiv].count;
+    metro.silentEnabled=silentOn; metro.silentRandom=silentRandom; metro.playBars=playBars; metro.silentBars=silentBars;
+    if(p.has('si')){ metro.barCount=0; metro.silentBar=false; }
+  }
+  function sxTake(){ SX.beats=metro.beatsPerBar; SX.sub=metro.subCount; SX.ph=m1.phaseOn; SX.phb=m1.phaseBeat; }
+  function sxLive(){ if(SX.on!==1) return; if(!SX.app.size) return; SX.app=new Set(); sxTake(); sxHero(); sxCtl(); }
 
-  // ---- puente: el motor escribe texto, nosotros lo pintamos ----
-  const C_BPM='#F1EFEA', C_STEP='#4FD1E0', C_ROUND='#F2C94C', C_REST='#B88CFF';
-  function isRest(){ return /rest/i.test($$('m1LiveBpm').textContent); }
-  function paintBpm(){
-    const v=$$('m1LiveBpm').textContent.trim();
-    const t=$$('m1LiveTime').textContent.trim()||'--:--';
-    if(isRest()){
-      $$('sxBpmLab').textContent='REST';
-      segRender($$('segBpm'), t, C_REST, segFit($$('segBpm'),t,118));
+  // ---- popups ----
+  function sxClose(){ SX.pop=''; const s=SX.on&&sxRoot(); if(s) s.classList.remove('is-pop'); }
+  function sxOpen(p){ SX.pop=p; sxRoot().classList.add('is-pop'); sxPop(); }
+  function sxPop(){
+    if(!SX.pop) return;
+    const el=sxEl('sxPop'), on=(a)=>a?'on':'', tg=(k,v)=>`<div class="sw">${['Off','On'].map((t,i)=>`<button type="button" data-t="${k}" data-v="${i}" aria-pressed="${v===!!i}" class="${on(v===!!i)}">${t}</button>`).join('')}</div>`;
+    if(SX.pop==='ph'){
+      const f=sxFam(), names=SXPH[f][2], k=names.length+1, u=100/k, x=(phaseBeat+.5)*u;
+      el.style.setProperty('--k',SXC.pk); el.setAttribute('aria-label','Phase shift');
+      const box=(n,c)=>`<i style="background:${c}"></i>`.repeat(n);
+      el.innerHTML=`<div class="rw"><h3>Mover el click</h3>${tg('ph',phaseOn)}</div><div style="opacity:${phaseOn?1:.45}">
+        <div class="fam">${SXPH.map((q,i)=>`<button type="button" data-f="${i}" aria-pressed="${i===f}" class="${on(i===f)}">${q[1]}</button>`).join('')}</div>
+        <svg width="100%" height="30" viewBox="0 0 100 30" preserveAspectRatio="none" style="margin-top:14px" aria-hidden="true">${phaseBeat?`<path d="M${u/2} 26V6H${x}V26" fill="none" stroke="${SXC.pk}" stroke-width="3" vector-effect="non-scaling-stroke"/>`:''}</svg>
+        <div class="sl" style="grid-template-columns:repeat(${k},1fr)"><span class="z"><i></i>1</span>${names.map((n,i)=>`<button type="button" data-at="${i+1}" aria-pressed="${phaseBeat===i+1}" class="${on(phaseBeat===i+1)}"><i></i>${n}</button>`).join('')}</div>
+        <div class="alt"><button type="button" data-r="an"><b>${anchorBars}</b><span class="lab">EN SU LUGAR</span><div class="q">${box(anchorBars,SXC.gy)}</div></button><button type="button" data-r="sh"><b>${shiftBars}</b><span class="lab">MOVIDO</span><div class="q">${box(shiftBars,SXC.pk)}</div></button></div></div>`;
+    }else if(SX.pop==='si'){
+      const az=silentRandom, B=(k,N,v,c)=>Array.from({length:N},(_,i)=>`<button type="button" data-b="${k}" data-v="${i+1}" ${az?'disabled':''} class="${on(!az&&i<v)}" ${!az&&i<v?`style="background:${c}"`:''}>${i+1}</button>`).join('');
+      el.style.setProperty('--k',SXC.te); el.setAttribute('aria-label','Compases en silencio');
+      el.innerHTML=`<div class="rw"><h3>Compases en silencio</h3>${tg('si',silentOn)}</div><div style="opacity:${silentOn?1:.45}">
+        <div class="bars${az?' az':''}" style="grid-template-columns:8fr ${Math.max(4,silentBars)}fr"><div><span class="lab">SUENAN</span><div class="r">${B('pl',8,playBars,SXC.te)}</div></div><div><span class="lab">CALLAN</span><div class="r">${B('mu',Math.max(4,silentBars),silentBars,SXC.red)}</div></div></div>
+        <div class="rw" style="margin-top:16px"><span class="say">${az?'Calla cerca de 1 de cada 4':`Suena${playBars>1?'n':''} ${playBars}, calla${silentBars>1?'n':''} ${silentBars}`}</span><div class="sw">${['Fijo','Azar'].map((t,i)=>`<button type="button" data-t="az" data-v="${i}" aria-pressed="${az===!!i}" class="${on(az===!!i)}">${t}</button>`).join('')}</div></div></div>`;
     }else{
-      $$('sxBpmLab').textContent='BPM';
-      segRender($$('segBpm'), v, C_BPM, segFit($$('segBpm'),v,118));
+      const s=sxSum(), nm=sxRamp()?'step':'round';
+      el.style.setProperty('--k',SXC.red); el.setAttribute('aria-label','Terminar la sesión');
+      el.innerHTML=`<h3>¿Terminar la sesión?</h3><div class="say" style="margin-top:12px">Llevás ${formatTime(s.el)} de ${formatTime(s.tot)}, en el ${nm} ${s.cur} de ${s.n}. Si terminás, no se puede retomar.</div><div class="two"><button type="button" data-x="no">SEGUIR</button><button type="button" class="go" data-x="yes">TERMINAR</button></div>`;
     }
   }
-  function paintTime(){
-    const lab=$$('segTime').parentElement.querySelector('.sxlab span');
-    if(isRest()){
-      const nx=(session.steps||[])[(session.current??0)+1];
-      lab.textContent='SIGUE';
-      segRender($$('segTime'), nx && !nx.isRest ? String(nx.bpm) : '--', C_STEP, segSmall($$('segTime'), nx && !nx.isRest ? String(nx.bpm) : '--'));
+
+  // ---- tiempo, round o step, avance ----
+  function sxSum(){
+    const S=SX.steps, i=SX.idx, st=S[i]||{}, before=S.slice(0,i).reduce((a,s)=>a+sxSecs(s),0), tot=S.reduce((a,s)=>a+sxSecs(s),0);
+    const n=S.filter(s=>!s.isRest).length, cur=S.slice(0,i+1).filter(s=>!s.isRest).length;
+    return {tot, el:Math.min(tot,before+sxSecs(st)-SX.left), n, cur, st, nx:S.slice(i+1).find(s=>!s.isRest)};
+  }
+  function sxLadder(S,cur,fin){
+    const B=S.filter(s=>!s.isRest).map(s=>s.bpm), lo=Math.min(...B), hi=Math.max(...B), g=B.length>40?1:B.length>16?2:4;
+    return `<div class="sxld" style="gap:${g}px" aria-hidden="true">${B.map((v,i)=>`<div style="height:${hi===lo?60:26+74*(v-lo)/(hi-lo)}%;${fin?'background:'+SXC.ye:i+1===cur?'background:'+SXC.now:i+1<cur?'background:#6B3A22':''}"></div>`).join('')}</div>`;
+  }
+  function sxPair(a,ta,b,tb){
+    const w=sxW()-20, u=Math.min(44,Math.floor((w-4*(ta.length+tb.length-2))/(sxUnits(ta)+sxUnits(tb))));
+    return `<div class="inf"><div><span class="lab">${a}</span>${sxSeg(ta,SXC.cy,u)}</div><div><span class="lab">${b}</span>${sxSeg(tb,SXC.ye,u)}</div></div>`;
+  }
+  function sxInf(){
+    if(!SX.on) return;
+    const s=sxSum(), ramp=sxRamp(), nm=ramp?'STEP':'ROUND', rest=!!s.st.isRest;
+    let h=sxPair('QUEDA DEL '+(rest?'REST':nm), formatTime(Math.max(0,SX.left)), rest&&s.nx?'SIGUE':nm, (rest&&s.nx?s.cur+1:s.cur)+'/'+s.n);
+    h+=`<div class="rw"><span class="lab">SESIÓN</span><span>${formatTime(s.el)} de ${formatTime(s.tot)}</span></div>`;
+    if(ramp){
+      const B=SX.steps.filter(x=>!x.isRest);
+      h+=sxLadder(SX.steps,s.cur)+`<div class="rw"><span>${B[0].bpm}</span><span style="color:${SXC.now}">${rest?'':'ahora '+s.st.bpm}${s.nx?(rest?'':' · ')+'sigue '+s.nx.bpm:''}</span><span>${B[B.length-1].bpm} BPM</span></div>`;
     }else{
-      lab.textContent='STEP';
-      segRender($$('segTime'), $$('m1LiveTime').textContent.trim()||'--:--', C_STEP, segSmall($$('segTime'), $$('m1LiveTime').textContent.trim()||'--:--'));
+      const d=sxSecs(s.st)||1, part=rest?100:100*(d-SX.left)/d;
+      h+=`<div class="seg" aria-hidden="true">${Array.from({length:s.n},(_,i)=>`<i>${i<s.cur?`<em style="width:${i+1<s.cur?100:part}%"></em>`:''}</i>`).join('')}</div>`;
     }
+    sxEl('sxInf').innerHTML=h;
+    if(SX.pop==='stop'){ const q=sxEl('sxPop').querySelector('.say'); if(q) q.textContent=`Llevás ${formatTime(s.el)} de ${formatTime(s.tot)}, en el ${nm.toLowerCase()} ${s.cur} de ${s.n}. Si terminás, no se puede retomar.`; }
   }
-  function paintTotal(){
-    const t=$$('m1TotalTime').textContent.trim();
-    $$('sxTotalTxt').textContent = t || '—';
-    const m=t.match(/(\d+):(\d+)\s*\/\s*(\d+):(\d+)/);
-    if(m){ const a=+m[1]*60+ +m[2], b=+m[3]*60+ +m[4];
-      $$('sxBar').style.width = (b? Math.max(0,Math.min(100, a/b*100)) : 0)+'%'; }
+  // PAUSA o REST en el lugar del tempo
+  function sxWord(){
+    const s=sxSum(), pa=_isUserPaused, rest=!!s.st.isRest, t=pa?'PAUSA':'REST';
+    const l=pa ? (rest?'En rest':s.st.bpm+' BPM')+' · '+sxSig()+' · '+sxSub()
+               : s.nx ? `Sigue ${sxRamp()?'step':'round'} ${s.cur+1} a ${s.nx.bpm} BPM` : 'Último rest de la sesión';
+    sxEl('sxWord').innerHTML=sxSeg(t,pa?SXC.ye:SXC.cy,sxFitH('PAUSA',sxW(),SX.on===2?58:92))+`<span class="say2">${l}</span>`;
   }
-  function paintRound(){
-    const r=$$('roundInd').textContent.trim();
-    const m=r.match(/(\d+)\s*\/\s*(\d+)/);
-    segRender($$('segRound'), m ? m[1]+'/'+m[2] : '--', C_ROUND, segSmall($$('segRound'), m ? m[1]+'/'+m[2] : '--'));
-  }
-  ['m1LiveBpm','m1LiveTime','m1TotalTime','roundInd'].forEach(id=>{
-    new MutationObserver(()=>{ paintBpm(); paintTime(); paintTotal(); paintRound(); })
-      .observe($$(id), {childList:true, characterData:true, subtree:true});
-  });
-  const _ci = $$('countInBeat');
-  new MutationObserver(()=>segRender($$('segCount'), _ci.textContent.trim(), '#FF5A00', 110))
-    .observe(_ci,{childList:true,characterData:true,subtree:true});
-
-  // round indicator desde el motor (el UI original solo lo pone en el toast)
-  const _origStart = $$('m1StartBtn');
-  _origStart.addEventListener('click', ()=>{
-    document.querySelector('.app-header').style.display='none'; document.body.classList.add('sx-dark');
-    window.scrollTo(0,0);
-    setTimeout(()=>{
-      window.scrollTo(0,0);
-      // indicador de round/step sobre el callback del motor
-      const _osc = session.onStepChange;
-      session.onStepChange = (step, idx, total)=>{
-        _osc && _osc(step, idx, total);
-        const all = session.steps||[];
-        const tot = all.filter(s=>!s.isRest).length;
-        const cur = all.slice(0, idx+1).filter(s=>!s.isRest).length;
-        $$('roundInd').textContent = `${cur}/${tot}`;
-        if(step.isRest) audio.cue([660,523,392],140,0.4);
-      };
-      $$('sxState').textContent = (m1SpeedMode==='ramp'?'SPEED CHANGE':'FIXED');
-      $$('sxMeter').textContent = (SIGNAMES[m1TimeSig]||'4/4')+' · '+(phaseOn?'Phase':(SUBNAMES[m1SubdivNum]||'Quarter'));
-      const _r1 = m1SpeedMode==='ramp';
-      $$('m1ProgressCard').style.display = _r1 ? '' : 'none';
-      $$('m1SessionMain').classList.toggle('has-list', _r1);
-      $$('roundInd').textContent = '1/'+((session.steps||[]).filter(s=>!s.isRest).length||1);
-      // barra en cero, sin animación al entrar
-      const bar=$$('sxBar'); bar.style.transition='none'; bar.style.width='0%';
-      setTimeout(()=>bar.style.transition='',60);
-      $$('m1Session').classList.remove('sx-paused');
-      $$('sxEnd').classList.remove('open'); $$('sxStopConfirm').classList.remove('open');
-      // indicador de phase shift
-      $$('sxPhase').style.display = phaseOn ? '' : 'none';
-      buildPulse(); _pulseLastBeat=-1; _pulseSub=0;
-      const _ov = metro.onVisualBeat;
-      metro.onVisualBeat = snap => { _ov && _ov(snap); pulseLight(snap.beat); };
-      if(phaseOn){
-        $$('sxPhase').textContent='ANCLA';
-        m1.onPhaseChange = mode => {
-          const sh = mode==='shift';
-          $$('sxPhase').textContent = sh ? 'SHIFT' : 'ANCLA';
-          $$('sxPhase').style.background = sh ? '#3A2A10' : '#2A1E3A';
-          $$('sxPhase').style.color = sh ? '#F2C94C' : '#B88CFF';
-          markAccent();
-        };
-      } else m1.onPhaseChange = null;
-      // sonido de rest y de fin
-      const _oc = session.onComplete;
-      session.onComplete = ()=>{
-        _oc && _oc();
-        audio.cue([784,659,523,392],170,0.4);
-        $$('sxEndTotal').textContent = ($$('m1TotalTime').textContent.split('/')[1]||'').trim() || '—';
-        $$('sxEndSub').textContent = (m1SpeedMode==='ramp'?'Speed change':'Fixed')+' · '+(SIGNAMES[m1TimeSig]||'4/4');
-        $$('sxEnd').classList.add('open');
-      };
-      paintBpm(); paintTime(); paintTotal(); paintRound();
-    },60);
-  }, true);
-  if (typeof stopM1UI === 'function'){
-    const _stop = stopM1UI;
-    window.stopM1UI = stopM1UI = function(){ _stop(); document.querySelector('.app-header').style.display=''; document.body.classList.remove('sx-dark'); $$('m1Session').classList.remove('sx-paused'); $$('sxEnd').classList.remove('open'); };
+  function sxState(){
+    if(!SX.on) return;
+    const st=SX.steps[SX.idx]||{}, c=sxRoot().classList, was=c.contains('is-rest')||c.contains('is-pause');
+    c.toggle('is-pause',!!_isUserPaused); c.toggle('is-rest',!!st.isRest);
+    c.toggle('is-play',SX.on===2 && st.restMode==='pattern');
+    if((_isUserPaused||st.isRest) && SX.pop!=='stop') sxClose();
+    if(_isUserPaused||st.isRest) sxWord(); else if(was) sxHero();
+    if(_isUserPaused) SXG.run=false;
   }
 
-  // botones de sesión con el estilo nuevo
-  if (typeof setPauseBtn === 'function'){
-    const _sp = setPauseBtn;
-    window.setPauseBtn = setPauseBtn = function(paused){
-      _sp(paused);
-      ['m1PauseBtn','m2PauseBtn'].forEach(id=>{
-        const p=$$(id); if(p){ p.textContent = paused ? 'RESUME' : 'PAUSE'; p.style.background = paused ? '#1F6F3F' : '#1C1C20'; p.style.color='#F1EFEA'; }
-      });
-      ['m1StopBtn','m2StopBtn'].forEach(id=>{ const s=$$(id); if(s){ s.textContent='STOP'; } });
-    };
-    setPauseBtn(false);
+  // ---- grid de M2: señalador continuo y patrón encadenado ----
+  const SXG={run:false, raf:0};
+  const SXNM=['Crash','Hi-hat','Snare','Tom','Floor','Kick'];
+  function sxGrid(){
+    const el=$$('sxCtl2'), S=sxRoot(), H=S.clientHeight, cpm=m2TimeSig*m2Subdiv, T=cpm*m2Measures;
+    const z=Math.max(20,Math.min(32,Math.floor((H-(sxRamp()?560:500))/6)-4)), X=c=>c*(z+3)+Math.floor(c/cpm)*9, LW=X(T);
+    el.style.setProperty('--c',z+'px');
+    const ww=sxW()-56, loop=LW-12>ww, n=loop?T+Math.ceil(ww/(z+3))+1:T, lb=M2_SUBLBL[m2Subdiv]||[''];
+    SXG.cols=[]; let o='';
+    for(let i=0;i<n;i++){
+      const c=i%T, x=Math.floor(i/T)*LW+X(c), q=c%cpm, b=q%m2Subdiv===0;
+      if(!q && i) o+=`<span class="ln" style="left:${x-6}px"></span>`;
+      o+=`<span class="l${b?' b':''}" data-c="${c}" style="left:${x}px">${b?q/m2Subdiv+1:lb[q%m2Subdiv]||'·'}</span>`;
+      for(let r=0;r<M2_ROWS;r++){ const on=m2Pattern[r]?.[c], k=M2_ROW_COLORS[r];
+        o+=`<div class="c${Math.floor(q/m2Subdiv)%2?' e':''}"${on?` data-c="${c}"`:''} style="left:${x}px;top:${33+r*(z+4)}px;${on?`background:${k};--k:${k}`:''}"></div>`; }
+    }
+    el.innerHTML=`<div class="nm"><b>C1</b>${SXNM.map((t,r)=>`<span style="color:${M2_ROW_COLORS[r]}">${t}</span>`).join('')}</div><div class="win"><div class="rwg" style="width:${LW*2}px">${o}</div><div class="hd"></div></div>`;
+    for(let c=0;c<T;c++) SXG.cols.push([]);
+    el.querySelectorAll('[data-c]').forEach(e=>SXG.cols[+e.dataset.c].push(e));
+    Object.assign(SXG,{T,X,LW,loop,cpm,lead:ww*.34,row:el.querySelector('.rwg'),hd:el.querySelector('.hd'),lab:el.querySelector('.nm b'),lit:-1});
+    sxRoll(SXG.k||0); sxLit((SXG.k||0)%T);
   }
+  function sxLit(c){
+    if(SXG.lit===c||!SXG.cols[c]) return;
+    if(SXG.lit>=0) SXG.cols[SXG.lit].forEach(e=>e.classList.remove('on','hit'));
+    SXG.lit=c; SXG.cols[c].forEach(e=>e.classList.add(e.classList.contains('l')?'on':'hit'));
+    SXG.lab.textContent='C'+(Math.floor(c/SXG.cpm)+1);
+  }
+  function sxRoll(p){
+    const {T,X,LW}=SXG, f=Math.floor(p), c=f%T, x0=X(c), x1=c+1<T?X(c+1):LW, x=x0+(x1-x0)*(p-f);
+    if(!SXG.loop){ SXG.hd.style.transform=`translate3d(${x-2}px,0,0)`; return; }
+    const ax=x+Math.floor(f/T)*LW, s=Math.max(0,ax-SXG.lead);
+    SXG.row.style.transform=`translate3d(${-(s%LW)}px,0,0)`; SXG.hd.style.transform=`translate3d(${ax-s-2}px,0,0)`;
+  }
+  function sxFrame(t){
+    SXG.raf=0; if(SX.on!==2||!SXG.run) return;
+    sxRoll(Math.max(0,Math.min(SXG.k+1.2, SXG.p0+(t-SXG.t0)/SXG.ms)));
+    SXG.raf=requestAnimationFrame(sxFrame);
+  }
+  window.sxGridBeat=function(col){
+    if(SX.on!==2) return false;
+    if(!SXG.cols) return true;
+    const now=performance.now(), ms=60000/(metro.bpm*(m2Subdiv||1));
+    const next=SXG.run ? SXG.k+1 : -1;
+    if(next<0 || next%SXG.T!==col){ SXG.k=col; SXG.p0=col; }          // arranque o reinicio
+    else { const here=SXG.p0+(now-SXG.t0)/SXG.ms, err=next-here; SXG.k=next; SXG.p0=Math.abs(err)>1?next:here+err*.25; }   // corrige sin tirones
+    SXG.t0=now; SXG.ms=ms; SXG.run=true; sxLit(col);
+    if(!SXG.raf) SXG.raf=requestAnimationFrame(sxFrame);
+    return true;
+  };
+
+  // ---- count-in ----
+  window.sxCount=function(n){
+    if(!SX.on) { SX.cin=n; return; }
+    const N=SX.on===2?m2TimeSig:m1TimeSig;
+    sxEl('segCount').className='d gl'; segRender(sxEl('segCount'),String(n),SXC.bpm,200);
+    sxEl('ciDots').innerHTML=Array.from({length:N},(_,i)=>`<i style="${i<n?'background:'+(i?SXC.bl:SXC.gr):''}"></i>`).join('');
+  };
+
+  // ---- final ----
+  function sxFin(){
+    const S=SX.steps, W=S.filter(s=>!s.isRest), s=sxSum(), ramp=sxRamp(), rs=S.find(x=>x.isRest), nm=ramp?'step':'round';
+    sxClose();
+    sxEl('sxFin').innerHTML=`<div class="sxin"><div class="sxt"><span class="sxchip">${sxEl('sxSc').innerHTML}</span><span class="lab">${sxEl('sxMeter').textContent}</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:30px"><div style="display:flex;flex-direction:column;gap:18px">${sxSeg('FIN',SXC.gr,sxFitH('FIN',sxW(),130))}<span class="say2">Sesión completa</span></div>
+      <div>${sxPair('TIEMPO TOTAL',formatTime(s.tot),ramp?'STEPS':'ROUNDS',s.n+'/'+s.n)}${ramp?sxLadder(S,0,true)+`<div class="rw"><span>${W[0].bpm}</span><span>${W[W.length-1].bpm} BPM</span></div>`:`<div class="seg" style="margin-top:18px">${'<i><em style="width:100%"></em></i>'.repeat(s.n)}</div>`}</div>
+      <div class="say2">${s.n} ${nm}${s.n>1?'s':''} de ${formatTime(sxSecs(W[0]))} · ${ramp?W[0].bpm+' a '+W[W.length-1].bpm:W[0].bpm} BPM${rs?' · rest de '+formatTime(sxSecs(rs)):''}<br>M${SX.on} · ${sxSig()} · ${sxSub()}</div></div></div>
+      <div class="bt"><button type="button" data-x="ok">${sxBtn('ok','LISTO')}</button></div>`;
+    sxRoot().classList.add('is-fin');
+  }
+
+  // ---- entrar y salir ----
+  function sxStart(mode){
+    SX.on=mode; SX.steps=window.sxSteps||[]; SX.idx=0; SX.left=sxSecs(SX.steps[0]||{}); SX.pend=new Set(); SX.app=new Set(); SX.dirty=false; SX.pop='';
+    document.querySelector('.app-header').style.display='none'; document.body.classList.add('sx-dark'); window.scrollTo(0,0);
+    sxRoot().classList.remove('is-pause','is-rest','is-play','is-pop','is-fin');
+    sxEl('sxMeter').textContent = mode===2 ? sxSig()+' · '+sxSub() : 'M1 '+(sxRamp()?'SPEED CHANGE':'FIXED');
+    const osc=session.onStepChange, otk=session.onTick, oc=session.onComplete;
+    session.onStepChange=(st,i,n)=>{ osc&&osc(st,i,n); SX.idx=i; SX.left=sxSecs(st);
+      if(st.isRest){ audio.cue([660,523,392],140,0.4); SXG.run=false; }
+      sxState(); if(!st.isRest&&!_isUserPaused) sxHero(); sxInf(); };
+    session.onTick=s=>{ otk&&otk(s); SX.left=s; sxInf(); };
+    session.onComplete=()=>{ SXG.run=false; SX.left=0; oc&&oc(); audio.cue([784,659,523,392],170,0.4); sxFin(); };
+    metro.onLive=mode===1?sxLive:null;
+    if(mode===1){ sxTake(); const ov=metro.onVisualBeat; metro.onVisualBeat=s=>{ ov&&ov(s); sxLight(s); }; }
+    else { metro.onVisualBeat=()=>{}; SXG.k=0; SXG.run=false; }
+    const cin=mode===2?m2CountBars:m1CountBars; if(cin) sxCount(1);
+    sxPaint();
+  }
+  function sxPaint(){ if(!SX.on) return; const m=$$('m'+SX.on+'SessionMain'), hid=m.style.display; m.style.display='';   // con count-in está oculto y hay que medirlo
+    sxInf(); if(SX.on===1) sxCtl(); else sxGrid(); sxHero(); if(_isUserPaused||(SX.steps[SX.idx]||{}).isRest) sxWord(); m.style.display=hid; }
+  function sxStop(){
+    const mode=SX.on; if(!mode) return;
+    sxClose(); sxRoot().classList.remove('is-pause','is-rest','is-play','is-fin');
+    if(_endT) clearTimeout(_endT), _endT=0;
+    _sessBegin=null; _isUserPaused=false; metro._live=null; metro.onLive=null; SXG.run=false; SX.on=0;
+    session.stop(); metro.stop(); _keepWake=false; WakeLock.release(); setPauseBtn(false);
+    $$('m'+mode+'Session').style.display='none'; $$('m'+mode+'Setup').style.display='';
+    $$(mode===2?'m2CountInDisplay':'countInDisplay').style.display='none'; $$('m'+mode+'SessionMain').style.display='';
+    document.querySelector('.app-header').style.display=''; document.body.classList.remove('sx-dark');
+    // lo que cambió en vivo queda en la configuración; SAVE pregunta como siempre
+    if(SX.dirty && mode===1) m1ApplyConfig(m1GetConfig());
+    if(window.h9Refresh2) h9Refresh2(); scPaintActive(); window.scrollTo(0,0);
+  }
+  $$('m1StartBtn').addEventListener('click',()=>sxStart(1));
+  $$('m2StartBtn').addEventListener('click',()=>sxStart(2));
+  ['m1PauseBtn','m2PauseBtn'].forEach(id=>$$(id).addEventListener('click',()=>{ if(SX.on){ sxState(); sxInf(); } }));
+  ['m1StopBtn','m2StopBtn'].forEach(id=>$$(id).addEventListener('click',e=>{ e.stopImmediatePropagation(); e.preventDefault(); if(SX.on) sxOpen('stop'); },true));
+  document.querySelectorAll('.sxsession').forEach(S=>S.addEventListener('click',e=>{
+    if(!SX.on) return;
+    if(e.target.classList.contains('sxbd')) return sxClose();
+    const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
+    if(d.x==='no') sxClose();
+    else if(d.x==='yes'||d.x==='ok') sxStop();
+    else if(d.ref!==undefined){ m2.refBeat=!!+d.ref; $$('m2RefBeat').checked=m2.refBeat; SX.dirty=true; sxHero(); }
+    else if(d.k==='sg') sxChange('sg',()=>{ m1TimeSig=m1TimeSig>=7?2:m1TimeSig+1; });
+    else if(d.k==='sub') sxChange('sub',()=>{ m1SubdivNum=m1SubdivNum%6+1; });
+    else if(d.k) sxOpen(d.k);
+    else if(d.f!==undefined) sxChange('ph',()=>{ if(sxDiv()!==SXPH[+d.f][0]||!phaseBeat){ setPill('subDivTabs','data-div',SXPH[+d.f][0]); phaseBeat=1; } phaseOn=true; });
+    else if(d.at) sxChange('ph',()=>{ sxNorm(); phaseBeat=+d.at; phaseOn=true; });
+    else if(d.r) sxChange('ph',()=>{ const n=v=>({1:2,2:4,4:8})[v]||1; if(d.r==='an') anchorBars=n(anchorBars); else shiftBars=n(shiftBars); sxNorm(); phaseOn=true; });
+    else if(d.b) sxChange('si',()=>{ if(d.b==='pl') playBars=+d.v; else silentBars=+d.v; silentOn=true; });
+    else if(d.t==='ph') sxChange('ph',()=>{ sxNorm(); phaseOn=!!+d.v; });
+    else if(d.t==='si') sxChange('si',()=>{ silentOn=!!+d.v; });
+    else if(d.t==='az') sxChange('si',()=>{ silentRandom=!!+d.v; silentOn=true; });
+  }));
+  // con "Quarter" en la configuración no hay a dónde mover el click: arranca en la "y"
+  function sxNorm(){ if(!SXPH.some(f=>f[0]===sxDiv())){ setPill('subDivTabs','data-div','8'); phaseBeat=1; } else if(!phaseBeat) phaseBeat=1; }
+  if(window.ResizeObserver){ let w=0,hh=0; const ro=new ResizeObserver(es=>{ if(!SX.on) return; const S=sxRoot(); if(S.clientWidth===w&&S.clientHeight===hh) return; w=S.clientWidth; hh=S.clientHeight; requestAnimationFrame(sxPaint); });
+    ro.observe($$('m1Session')); ro.observe($$('m2Session')); }
+  setPauseBtn=window.setPauseBtn=function(paused){
+    [1,2].forEach(m=>{ $$('m'+m+'PauseBtn').innerHTML=sxBtn(paused?'play':'pause',paused?'RESUME':'PAUSE'); $$('m'+m+'StopBtn').innerHTML=sxBtn('stop','STOP'); });
+  };
+  setPauseBtn(false);
+  window.__SX=SX; window.__SXG=SXG;
 
 
   // rest en min + seg -> segundos (mín 5, máx 300)
@@ -6119,7 +6177,6 @@ $('calApply')?.addEventListener('click', () => {
 
   $$('m2StartBtn').addEventListener('click', ()=>{
     if(typeof m2SetTestBtn==='function') m2SetTestBtn(false);
-    document.querySelector('.app-header').style.display='none'; document.body.classList.add('sx-dark');
   }, true);
 
   // init
@@ -6174,43 +6231,6 @@ $('calApply')?.addEventListener('click', () => {
     }catch(err){}
   });
 
-  // ===== Sesión M2 (KO II) =====
-  function m2IsRest(){ return /rest/i.test($$('m2LiveBpm').textContent); }
-  function m2PaintBpm(){
-    const v=$$('m2LiveBpm').textContent.trim();
-    const t=$$('m2LiveTime').textContent.trim()||'--:--';
-    if(m2IsRest()){ $$('sx2BpmLab').textContent='REST'; segRender($$('segBpm2'), t, C_REST, segFit($$('segBpm2'),t,86)); }
-    else { $$('sx2BpmLab').textContent='BPM'; segRender($$('segBpm2'), v, C_BPM, segFit($$('segBpm2'),v,86)); }
-  }
-  function m2PaintTime(){
-    if(m2IsRest()){
-      const nx=(session.steps||[])[(session.current??0)+1];
-      $$('sx2StepLab').textContent='SIGUE';
-      segRender($$('segTime2'), nx && !nx.isRest ? String(nx.bpm) : '--', C_STEP, segSmall($$('segTime2'), nx && !nx.isRest ? String(nx.bpm) : '--'));
-    }else{
-      $$('sx2StepLab').textContent='STEP';
-      segRender($$('segTime2'), $$('m2LiveTime').textContent.trim()||'--:--', C_STEP, segSmall($$('segTime2'), $$('m2LiveTime').textContent.trim()||'--:--'));
-    }
-  }
-  function m2PaintTotal(){
-    const t=$$('m2TotalTime').textContent.trim();
-    $$('sx2TotalTxt').textContent = t || '—';
-    const m=t.match(/(\d+):(\d+)\s*\/\s*(\d+):(\d+)/);
-    if(m){ const a=+m[1]*60+ +m[2], b=+m[3]*60+ +m[4];
-      $$('sx2Prog').style.width = (b? Math.max(0,Math.min(100, a/b*100)) : 0)+'%'; }
-  }
-  function m2PaintRound(){
-    const m=$$('round2Ind').textContent.trim().match(/(\d+)\s*\/\s*(\d+)/);
-    segRender($$('segRound2'), m ? m[1]+'/'+m[2] : '--', C_ROUND, segSmall($$('segRound2'), m ? m[1]+'/'+m[2] : '--'));
-  }
-  function m2PaintAll(){ m2PaintBpm(); m2PaintTime(); m2PaintTotal(); m2PaintRound(); }
-  ['m2LiveBpm','m2LiveTime','m2TotalTime','round2Ind'].forEach(id=>{
-    new MutationObserver(m2PaintAll).observe($$(id), {childList:true, characterData:true, subtree:true});
-  });
-  const _ci2 = $$('m2CountInBeat');
-  new MutationObserver(()=>segRender($$('segCount2'), _ci2.textContent.trim(), '#FF5A00', 110))
-    .observe(_ci2,{childList:true,characterData:true,subtree:true});
-
   // posición en el grid + autoscroll continuo con el patrón encadenado
   let _gsEl=null, _gsRow=null, _gsW=0, _gsLap=0, _gsPrev=-1;
   let _gsPos=0, _gsAnchor=0, _gsNext=0, _gsAnchorT=0, _gsRate=0, _gsRaf=0, _gsLoop=false;
@@ -6246,7 +6266,7 @@ $('calApply')?.addEventListener('click', () => {
   };
   function m2ScrollInit(gridId){
     m2ScrollStop();
-    _gsGrid = gridId || 'sessionBeatGrid';
+    _gsGrid = gridId || 'beatGridM2';
     const g=$$(_gsGrid); if(!g) return;
     _gsLap=0; _gsPrev=-1; _gsPos=0; _gsAnchor=0; _gsNext=0; _gsAnchorT=0; _gsRate=0;
     const sc = g.querySelector('.gscroll'); if(!sc) return;
@@ -6259,7 +6279,7 @@ $('calApply')?.addEventListener('click', () => {
     row.style.cssText = 'display:flex;align-items:flex-start;will-change:transform;';
     const sep = document.createElement('span');
     sep.style.cssText = `width:${M2_SEP}px;flex:none;position:relative;`;
-    const gEl = $$(gridId||'sessionBeatGrid');
+    const gEl = $$(_gsGrid);
     if (gEl && gEl.dataset.blCol) {                 // el empalme lleva su línea de compás
       const sl = document.createElement('span');
       sl.style.cssText = `position:absolute;left:50%;top:${gEl.dataset.blTop}px;height:${gEl.dataset.blH}px;width:1px;background:${gEl.dataset.blCol};`;
@@ -6298,8 +6318,6 @@ $('calApply')?.addEventListener('click', () => {
   window.m2ScrollResetFlag = () => { _gsPaused = false; };
   window.m2SessionPos = function(col){
     const cpm = m2TimeSig*m2Subdiv;
-    const pos = $$('sx2Pos');
-    if(pos) pos.textContent = 'C'+(Math.floor(col/cpm)+1)+' · '+(Math.floor((col%cpm)/m2Subdiv)+1);
     if(!_gsLoop || !_gsEl) return;
     const cell = _gsEl.querySelector(`button[data-col="${col}"]`); if(!cell) return;
     if(_gsPrev >= 0 && col < _gsPrev) _gsLap += _gsW;   // dio la vuelta
@@ -6317,68 +6335,6 @@ $('calApply')?.addEventListener('click', () => {
     _gsAnchorT = performance.now();
     if(!_gsRaf) _gsRaf = requestAnimationFrame(m2ScrollFrame);
   };
-
-  $$('m2StartBtn').addEventListener('click', ()=>{
-    window.scrollTo(0,0);
-    setTimeout(()=>{
-      window.scrollTo(0,0);
-      const _osc = session.onStepChange;
-      session.onStepChange = (step, idx, total)=>{
-        _osc && _osc(step, idx, total);
-        const all = session.steps||[];
-        const tot = all.filter(s=>!s.isRest).length;
-        const cur = all.slice(0, idx+1).filter(s=>!s.isRest).length;
-        $$('round2Ind').textContent = `${cur}/${tot}`;
-        if(step.isRest) audio.cue([660,523,392],140,0.4);
-      };
-      $$('sx2State').textContent = (m2SpeedMode==='ramp'?'SPEED CHANGE':'FIXED');
-      $$('sx2Meter').textContent = (SIGNAMES[m2TimeSig]||'4/4')+' · '+(SUBNAMES[m2Subdiv]||'Quarter');
-      const _r2 = m2SpeedMode==='ramp';
-      $$('m2ProgressCard').style.display = _r2 ? '' : 'none';
-      $$('m2SessionMain').classList.toggle('has-list', _r2);
-      $$('round2Ind').textContent = '1/'+((session.steps||[]).filter(s=>!s.isRest).length||1);
-      const bar=$$('sx2Prog'); bar.style.transition='none'; bar.style.width='0%';
-      setTimeout(()=>bar.style.transition='',60);
-      $$('m2Session').classList.remove('sx-paused');
-      $$('sx2End').classList.remove('open'); $$('sx2StopConfirm').classList.remove('open');
-      m2BarLines('sessionBeatGrid');   // recién ahora el grid tiene medidas
-      m2ScrollInit();
-      const _oc = session.onComplete;
-      session.onComplete = ()=>{
-        _oc && _oc();
-        audio.cue([784,659,523,392],170,0.4);
-        $$('sx2EndTotal').textContent = ($$('m2TotalTime').textContent.split('/')[1]||'').trim() || '—';
-        $$('sx2EndSub').textContent = (m2SpeedMode==='ramp'?'Speed change':'Fixed')+' · '+(SIGNAMES[m2TimeSig]||'4/4')+' · '+m2Measures+(m2Measures===1?' compás':' compases');
-        $$('sx2End').classList.add('open');
-      };
-      m2PaintAll();
-    },60);
-  }, true);
-
-  // pausa: oscurece todo menos los controles
-  $$('m2PauseBtn').addEventListener('click', ()=>{
-    setTimeout(()=>$$('m2Session').classList.toggle('sx-paused', !!_isUserPaused), 0);
-  });
-  // stop con confirmación
-  $$('m2StopBtn').addEventListener('click', e=>{
-    if(!$$('m2StopBtn').dataset.ok){ e.stopImmediatePropagation(); e.preventDefault();
-      $$('sx2StopConfirm').classList.add('open'); }
-  }, true);
-  $$('sx2StopNo').addEventListener('click', ()=>$$('sx2StopConfirm').classList.remove('open'));
-  $$('sx2StopYes').addEventListener('click', ()=>{
-    $$('sx2StopConfirm').classList.remove('open');
-    $$('m2StopBtn').dataset.ok='1'; $$('m2StopBtn').click(); delete $$('m2StopBtn').dataset.ok;
-    $$('m2Session').classList.remove('sx-paused');
-  });
-  $$('sx2EndOk').addEventListener('click', ()=>{
-    $$('sx2End').classList.remove('open');
-    $$('m2StopBtn').dataset.ok='1'; $$('m2StopBtn').click(); delete $$('m2StopBtn').dataset.ok;
-  });
-
-  if(window.ResizeObserver){
-    new ResizeObserver(()=>requestAnimationFrame(paintBpm)).observe($$('segBpm'));
-    new ResizeObserver(()=>requestAnimationFrame(m2PaintBpm)).observe($$('segBpm2'));
-  }
 
   h9SetMode('fixed');
   h9SetMode2('fixed');
